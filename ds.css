@@ -302,7 +302,7 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 .doc th { text-align: left; font-weight: 500; color: var(--ink); padding: 0 16px 8px 0; }
 .doc td { vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); }
 .doc td:first-child { color: var(--ink); }
-.doc a { color: inherit; }
+.doc a:not(.btn) { color: inherit; }   /* кнопки в статье — свой цвет (вино): иначе текст кнопки серый на вине (владелец 30.11) */
 @media (max-width: 640px) {
   .doc { padding-top: 40px; }
   .doc thead { display: none; }
@@ -317,6 +317,7 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 .doc ol { margin-top: 12px; padding-left: 22px; list-style: decimal; }
 .doc ol li + li { margin-top: 8px; }
 .doc__cta { margin-top: 48px; padding: 32px; border-radius: var(--r-card); background: var(--panel); display: grid; gap: 12px; justify-items: start; }
+.doc__cta .h3 { margin-top: 0; }    /* .doc .h3 даёт 48 сверху — в плашке поверх padding 32 было 80 (владелец 30.11) */
 .doc__cta .body { margin-top: 0; }
 .doc__cta .btn { margin-top: 8px; }
 .doc__foot { padding: 32px var(--gutter) 48px; border-top: 1px solid var(--line); }
