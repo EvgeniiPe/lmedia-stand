@@ -320,6 +320,7 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 .doc__cta .h3 { margin-top: 0; }    /* .doc .h3 даёт 48 сверху — в плашке поверх padding 32 было 80 (владелец 30.11) */
 .doc__cta .body { margin-top: 0; }
 .doc__cta .btn { margin-top: 8px; }
+.doc__all { margin-top: 24px; }   /* «Все статьи гида →» под плашкой (владелец 30.11) */
 .doc__foot { padding: 32px var(--gutter) 48px; border-top: 1px solid var(--line); }
 .doc__foot a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
 .gid-hub { padding-top: 64px; }
@@ -329,4 +330,8 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 @media (min-width: 901px) { html[lang="en"] .gid-hub .sit .card { min-height: 260px; } }   /* EN-главная: ряд блока 3 выше (260 на 1280–1920, замер 28.11) */
 .gid-filter { margin: 0 0 24px; }                     /* фильтр по темам над карточками хаба (30.11) */
 .gid-hub .sit .card[hidden] { display: none; }        /* .sit .card — flex: без этого [hidden] не прячет */
+/* свои рисунки гида (gid/art/*.svg, 30.11): по наведению карточка codice fiscale выпрямляется, печать SRL опускается на оттиск */
+.sit-art .act-cf { transform-origin: 50% 50%; }
+.sit .card:hover .act-cf { transform: rotate(7deg) translateY(-3px); }
+.sit .card:hover .act-stamp { transform: translateY(5px); }
 @media (max-width: 640px) { .gid-hub { padding-top: 40px; } .doc__cta { padding: 24px; } }
