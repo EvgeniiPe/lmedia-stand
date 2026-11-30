@@ -321,6 +321,20 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 .doc__cta .body { margin-top: 0; }
 .doc__cta .btn { margin-top: 8px; }
 .doc__all { margin-top: 24px; }   /* «Все статьи гида →» под плашкой (владелец 30.11) */
+/* под статьёй (владелец 30.11): «Читайте также» — две карточки хаба, «Кто мы» — три направления с главной; колонка как у статьи */
+.doc-more { padding: 64px 0 var(--section); display: grid; gap: 64px; }          /* шире колонки статьи: карточкам нужен простор */
+.doc:has(+ .doc-more) { padding-bottom: 0; }                                        /* иначе между статьёй и блоками два отступа секции */
+.doc-more .h3 { margin: 0 0 16px; }
+.sit.sit--2 { grid-template-columns: 1fr 1fr; }   /* .sit.sit--2 сильнее .sit из стилей 02 (там 3 колонки) — порядок не важен */
+.doc-rel .sit .card { min-height: 233px; }   /* как у карточек хаба: место под рисунок, иначе подгонка его прячет (замер 30.11) */
+.doc-about { max-width: 760px; padding-top: 40px; border-top: 1px solid var(--line); }
+.doc-about .body { margin-top: 0; }
+.doc-about__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+.doc-about__t { font: 500 16px/1.35 var(--font); color: var(--ink); }
+.doc-about__item .small { margin-top: 6px; }
+.doc-about__more { margin-top: 24px; }
+@media (max-width: 760px) { .sit.sit--2 { grid-template-columns: 1fr; } }   /* уже 760 две колонки по ~235 px — подгонка прятала рисунок (замер 30.11) */
+@media (max-width: 640px) { .doc-about__grid { grid-template-columns: 1fr; } .doc-more { gap: 48px; } }
 .doc__foot { padding: 32px var(--gutter) 48px; border-top: 1px solid var(--line); }
 .doc__foot a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
 .gid-hub { padding-top: 64px; }

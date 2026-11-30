@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/">
 <link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/">
 <link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/">
-<link rel="stylesheet" href="../../ds.css?v=f1ad8e8577">
+<link rel="stylesheet" href="../../ds.css?v=1c768ddc95">
 <style>
   .hero { padding-top: 64px; padding-bottom: var(--section); }
   .hero__top { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 40px; align-items: start; }
@@ -531,13 +531,34 @@
 </style>
 </head>
 <body>
-<header class="hdr hdr--doc"><div class="wrap hdr__in">
-  <a class="logo" href="../../en/">LMedia</a>
+<!-- chrome:hdr --><header class="hdr"><div class="wrap hdr__in">
+  <a class="logo" href="../">LMedia</a>
+  <nav class="nav">
+    <a href="../#services">Services</a><a href="../#start">Start a business</a><a href="../#how">How we work</a><a href="../#faq">FAQ</a><a href="../guides/">Guide</a>
+  </nav>
   <div class="hdr__end">
     <div class="lang"><a href="../../gid/" hreflang="ru" lang="ru">RU</a><b>EN</b></div>
-    <a class="btn btn--primary btn--pill" href="../../en/#contact"><span class="btn__long">Book a call</span><span class="btn__short">Call</span></a>
+    <button class="btn btn--secondary btn--menu" type="button" aria-expanded="false" aria-controls="menu"><span class="menu__open">Menu</span><span class="menu__close">Close</span></button>
+    <a class="btn btn--primary btn--pill" href="../#contact"><span class="btn__long">Book a call</span><span class="btn__short">Call</span></a>
   </div>
-</div></header>
+</div>
+<nav class="menu" id="menu" hidden>
+  <a href="../#services">Services</a><a href="../#start">Start a business</a><a href="../#how">How we work</a><a href="../#faq">FAQ</a><a href="../guides/">Guide</a>
+  <div class="lang"><a href="../../gid/" hreflang="ru" lang="ru">RU</a><b>EN</b></div>
+</nav>
+<script>
+/* Меню телефона (кит, «Открытое меню»): панель под шапкой, закрывается той же кнопкой или выбором ссылки;
+   окно 1080 и шире — меню закрыто (кнопки там нет; ds.css, 30.11). */
+(() => {
+  const btn = document.querySelector(".btn--menu"), menu = document.getElementById("menu");
+  const set = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
+  matchMedia("(min-width: 1080px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+})();
+</script>
+</header><!-- /chrome:hdr -->
 <section class="section wrap gid-hub">
   <div class="sec-head sec-head--solo">
     <div><span class="tag">Guide</span><h1 class="h2">Doing business in Italy: short answers</h1></div>
@@ -555,7 +576,42 @@
     </div>
   </div>
 </section>
-<footer class="wrap doc__foot small">LMedia · P.IVA 07452100485 · <a href="../../en/privacy.html">Privacy policy</a></footer>
+<!-- chrome:ftr --><footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__col ftr__col--brand">
+        <span class="logo">LMedia</span>
+        <p class="body" style="max-width:360px">Legal, accounting and marketing support for businesses in Italy. Florence.</p>
+        <span class="small">We work in Russian, English and Italian.</span>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Services</span>
+        <a href="../#services">Legal support</a>
+        <a href="../#services">Accounting and taxes</a>
+        <a href="../#services">Marketing and communication</a>
+        <a href="../#start">Start a business in Italy</a>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Contact</span>
+        <span>Piazza Vittorio Veneto, 4, 50123 Firenze</span>
+        <a href="mailto:info@lmedia.it">info@lmedia.it</a>
+        <a href="tel:+393391708112">+39 339 170 8112</a>
+        <span class="ph" hidden>[Telegram / WhatsApp]</span>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Follow us</span>
+        <a href="../guides/">Guide to doing business in Italy</a>
+        <span>Telegram channel <span class="ph">[@channel]</span></span>
+        <a href="https://www.instagram.com/lmedia.strategy/" rel="noopener">Instagram @lmedia.strategy</a>
+        <a href="https://www.linkedin.com/company/l-media-agenzia" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="ftr__legal">
+      <span>LMedia · P.IVA 07452100485 · PEC lmedia@pec.it · Sede legale Piazza Vittorio Veneto, 4, 50123 Firenze</span>
+      <span><a href="../privacy.html">Privacy policy</a> · This site uses no cookies. Form data is stored in the Brevo service and used only to reply to your request and to send the newsletter.</span>
+    </div>
+  </div>
+</footer><!-- /chrome:ftr -->
 <!-- sit-objects:begin -->
 <script>
 /* Блок 3: размер и место предметов в карточках ситуаций (генератор proofs/situations-objects/gen.py --site). */

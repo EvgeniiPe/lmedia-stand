@@ -9,16 +9,556 @@
 <link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/">
 <link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/taxes-self-employed-italy/">
 <link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/">
-<link rel="stylesheet" href="../../../ds.css?v=f1ad8e8577">
+<link rel="stylesheet" href="../../../ds.css?v=1c768ddc95">
+<style>
+  .hero { padding-top: 64px; padding-bottom: var(--section); }
+  .hero__top { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 40px; align-items: start; }
+  .hero__aside { display: grid; gap: 24px; justify-items: start; padding-top: 54px; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero__slot { aspect-ratio: 3 / 1; margin-top: 56px; }
+  /* Первый экран (02.11, владелец выбрал вариант «е»): белая Флоренция перед словом LMEDIA. Город —
+     img/hero-florence-white.webp (Magnific premium, лицензия в progress.md), небо прозрачное, нижняя строка
+     картинки = пол = низ блока. Буквы Anton: базовая линия 0.844em от верха строки → margin-bottom −0.156em;
+     заглавные по чернилам 2.708em в ширину и 0.859em в высоту — на > 900 разрядка растягивает слово ровно на
+     колонку, над буквами 28px запаса под подъём. */
+  /* Anton — только буквы LMEDIA, файл свой (876 байт, SIL OFL 1.1, fonts/OFL-anton.txt): с Google Fonts при блокировке
+     запасной шрифт шире и слово обрезалось до «LMED» (замер 02.11) */
+  /* вертикальные метрики заданы здесь, а не взяты из файла: у своего файла они другие, и базовая линия ушла под пол
+     на 9–33px (замер 02.11); 84.4 % + 15.6 % при line-height 1 дают базовую линию 0.844em от верха строки */
+  @font-face { font-family: "Anton LMEDIA"; src: url("../../../fonts/anton-lmedia.woff2") format("woff2"); font-display: block;
+               ascent-override: 84.4%; descent-override: 15.6%; line-gap-override: 0%; }
+  .hero__art { position: relative; overflow: clip; container-type: inline-size; --w: 100cqw; --h: calc(100cqw / 3 - 28px); }
+  .hero__city { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: auto; pointer-events: none; }
+  .wm { position: absolute; left: 0; bottom: 0; line-height: 1; white-space: nowrap; margin-bottom: -0.156em; color: var(--ember-soft);
+        font-family: "Anton LMEDIA", sans-serif; --fs: calc(var(--h) / 0.859); font-size: var(--fs);
+        letter-spacing: calc((var(--w) - 2.708 * var(--fs)) / 5); margin-left: -0.038em; }
+  .wm__l { display: inline-block; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  /* подъём буквы под курсором — только мышь и тачпад; при «меньше движения» буквы стоят */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .wm__l:hover { transform: translateY(-3%); }
+  }
+  .sit { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-card); }
+  .sit .card { display: flex; flex-direction: column; gap: 16px; }
+  .sit .step__t { margin-top: 0; text-wrap: balance; }
+  .sit .link { padding-top: 4px; margin-top: auto; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
+  .steps .step { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; }
+  .steps .step__d { margin-bottom: 14px; }
+  .steps .step > .tag { margin-top: auto; }
+  .steps .step--end { display: grid; gap: 16px; align-content: start; justify-items: start; }
+  .steps .step--end .step__t { margin-top: 0; }
+  @media (min-width: 641px) { br.m { display: none; } }
+  @media (max-width: 640px) { br.d { display: none; } }
+  @media (max-width: 900px) {
+    .hero__top { grid-template-columns: 1fr; gap: 24px; }
+    .hero__aside { padding-top: 0; gap: 20px; }
+    .hero__slot { aspect-ratio: 5 / 2; margin-top: 40px; }
+    .wm { font-size: calc(var(--w) / 2.708); letter-spacing: 0; }
+    .sit { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 32px; }
+    .sit { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+  }
+/* svc-street:begin */
+/* Блок 4 «Что мы ведём»: три дома линией (кит: линия, серый, плоско) + значки Lucide к пунктам. Генератор —
+   proofs/services-street/gen.py --site; руками не править. Исключения Motion и цвета — design-system.md (владелец 06.11).
+   Вид Д «языком семи шагов» (владелец 07.11, проба variant-unify-h.html): контур --faint 1 px, стёкла --slot со скруглением
+   3 px, табличка — оранжевая плашка с белым текстом; двери --tag, детали и занавески, земля 1 px, небо белое — как были. */
+.slot--street { background: var(--card); overflow: clip; }
+.street { display: block; width: 100%; height: 100%; font-family: var(--font); }
+.street .o { fill: none; stroke: var(--faint); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.street .d { fill: none; stroke: var(--meta); stroke-width: 1; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.street .f { fill: var(--card); }
+.street .t, .street .o.t { fill: var(--tag); }
+.street .o.glass { fill: var(--slot); }                 /* после .o.t: та же сила, побеждает порядок; свет при наведении сильнее */
+.street rect.glass { rx: 3px; }
+.street .o.plq { fill: var(--ember); stroke: var(--ember); rx: 6px; }
+.street text { fill: var(--ink); font-weight: 500; letter-spacing: .02em; }
+.street .plq-t { fill: #fff; }
+.ico--l { border: 0; border-radius: 0; fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.street .scene { transform-box: view-box; transform-origin: 50% 92%; transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
+.street .leaf { transform-box: fill-box; transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
+.street .leaf--l { transform-origin: 0 50%; } .street .leaf--r { transform-origin: 100% 50%; }
+.street .inside { fill: var(--text); transition: fill .3s ease-out; }
+.street .glass { transition: fill .3s ease-out; }
+.svc-card .rows li > * { transition: transform .2s cubic-bezier(.23, 1, .32, 1); }
+.street .x-van.pre { transform: translateX(-170px); }
+.street .x-van.go { animation: van-in 1.4s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes van-in { from { transform: translateX(-170px); } to { transform: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .svc-card:hover .street .glass { fill: var(--ember-soft); transition-delay: calc(var(--i, 0) * 40ms); }
+  .svc-card:hover .street .inside { fill: var(--ember-soft); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .svc-card:hover .street .scene { transform: scale(1.03); }
+  .svc-card:hover .street .leaf { transform: scaleX(.85); }
+  .svc-card .rows li:hover > * { transform: translateX(4px); }
+}
+/* svc-street:end */
+/* Шапка секции без лида (блок 3; владелец 08.11: лид убрать, заголовок в одну строку) — одна колонна,
+   иначе пустая правая колонна 520 ужимает заголовок до 384 и на 901–1190 он ломается на две строки. */
+.sec-head--solo { grid-template-columns: 1fr; }
+/* sit-objects:begin */
+/* Блок 3 «С чем к нам приходят»: в углу каждой карточки — линейный предмет «с чем приходят» (кит: линия, серый, плоско).
+   Генератор — proofs/situations-objects/gen.py --site; руками не править. Размер и место подбирает скрипт блока: самый
+   большой предмет с зазором 16 px до строк и стрелки (у 06 — 24), 12 px от правого края; не влез при высоте 72 — без рисунка.
+   Без JS — только от 1280 px (дальше карточки не меняют ширину). Движение при наведении — исключение Motion в design-system.md (владелец 07.11). */
+.sit .card { position: relative; overflow: clip; }
+.sit .card > :not(.sit-art) { position: relative; z-index: 1; }
+.sit-art { position: absolute; right: 12px; bottom: -8px; width: 80px; height: 112px; overflow: visible; pointer-events: none; font-family: var(--font); }
+.sit:not(.fit) .sit-art { display: none; }
+@media (min-width: 1280px) { .sit:not(.fit) .sit-art { display: block; } }   /* ниже без подгонки наезжает на текст (замер 07.11: 1101–1200 → 0 px) */
+.sit-art[hidden] { display: none !important; }
+/* Вид Д «языком семи шагов» (владелец 07.11, проба variant-unify-h.html): контур --faint 1 px, строки — полоски --line 3 px
+   (заголовки выдачи --slot 3.5), одна оранжевая плашка с белым текстом на предмет — исключение цвета в design-system.md. */
+.sit-art .o { fill: none; stroke: var(--faint); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sit-art .d { fill: none; stroke: var(--meta); stroke-width: 1; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sit-art .f { fill: var(--card); } .sit-art .t { fill: var(--tag); }
+.sit-art .perf { fill: none; stroke: var(--meta); stroke-width: 1; stroke-dasharray: 1.4 1.4; vector-effect: non-scaling-stroke; }
+.sit-art text { fill: var(--ink); font-weight: 500; stroke: none; }
+.sit-art text.m { fill: var(--meta); }
+.sit-art .txt { stroke: var(--line); stroke-width: 3; }          /* правила ниже — после .o/.d/.f/.t: та же сила, побеждает порядок */
+.sit-art .txt2 { stroke: var(--slot); stroke-width: 3.5; }
+.sit-art .plq { fill: var(--ember); stroke: var(--ember); }
+.sit-art .plq-t { fill: #fff; }
+.sit-art .on-plq { stroke: #fff; }
+.sit-art .x-bollo .perf { stroke: var(--ember); }
+.sit-art .act, .sit-art .vcard { transform-box: fill-box; transition: transform .3s cubic-bezier(.23, 1, .32, 1) var(--d, 0ms); }
+.sit-art .act-swing { transform-box: view-box; transform-origin: var(--o); }
+.sit-art .vcard { transform-origin: center; transform: rotate(var(--r)); transition-delay: calc(var(--i) * 40ms); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sit .card:hover .act-l { transform: translateX(-3px); }
+  .sit .card:hover .act-r { transform: translateX(3px); }
+  .sit .card:hover .act-swing { transform: rotate(3deg); }
+  .sit .card:hover .act-pen { transform: translate(4px, -2px); }
+  .sit .card:hover .vcard { transform: translateX(var(--dx)) rotate(0deg); }
+  .sit .card:hover .act-lens { transform: translate(-8px, -6px); }
+  .sit .card:hover .act-letter { transform: translateY(-8px); }
+}
+/* sit-objects:end */
+/* hero-city:begin */
+/* Блок 1: город языком домов блока 4 (владелец 07.11; проба variant-hero-d.html). Генератор — proofs/hero-d/gen.py --site;
+   руками не править. Тела белые, обводка --faint 1 px; белая подложка по силуэту прежней картинки (маска), чтобы отсеянные
+   стены не открывали буквы LMEDIA; оранжевое — исключение цвета в design-system.md (Hero art). */
+.city { aspect-ratio: 2288 / 639; height: auto; overflow: hidden; }
+.city .bk { fill: var(--card); }
+.city path { fill: var(--card); stroke: var(--faint); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.city path.ln { fill: var(--faint); stroke-width: .5; }
+.city path.x { fill: var(--faint); }
+.city path.lit { fill: var(--ember-soft); }
+.city .acc .pl { fill: var(--ember); }
+.city .acc text { fill: #fff; font-family: var(--font); font-weight: 500; letter-spacing: .02em; }
+/* hero-city:end */
+/* ci-steps:begin */
+/* Блок 5 «Семь шагов»: картинки шагов (владелец 01.11). Источник — ~/card-illustrations: React-компоненты скила
+   → статичная разметка (export.sh). Правила картинок ограничены .ci-art; цвета — токены ds.css. */
+.steps .ci-zone { position: relative; align-self: stretch; height: 176px; margin-bottom: 20px; background: var(--panel); border-radius: var(--r-small); overflow: hidden; container: ci-zone / inline-size; }
+.steps .ci-zone--spacer { background: none; }
+.steps .step--end .ci-zone--spacer { margin-bottom: 4px; } /* +16 gap ячейки-призыва = 20, текст на линии номеров */
+.steps .step { transition: border-color 120ms ease-out; }
+.steps .step.is-active { border-top-color: var(--ink); }
+.ci-stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+@container ci-zone (max-width: 262.0px) { .ci-stage { --k: 0.95; } }
+@container ci-zone (max-width: 249.5px) { .ci-stage { --k: 0.90; } }
+@container ci-zone (max-width: 237.0px) { .ci-stage { --k: 0.85; } }
+@container ci-zone (max-width: 224.5px) { .ci-stage { --k: 0.80; } }
+@container ci-zone (max-width: 212.0px) { .ci-stage { --k: 0.75; } }
+@container ci-zone (max-width: 199.5px) { .ci-stage { --k: 0.70; } }
+@container ci-zone (max-width: 187.0px) { .ci-stage { --k: 0.65; } }
+@container ci-zone (max-width: 174.5px) { .ci-stage { --k: 0.60; } }
+.ci-art { --ci-bg: var(--card); --ci-zone: var(--panel); --ci-card: var(--card); --ci-line: var(--line); --ci-slot: var(--line); --ci-slot-2: var(--slot);
+  --ci-ink: var(--ink); --ci-text: var(--text); --ci-muted: var(--meta); --ci-faint: var(--faint); --ci-tag: var(--tag); --ci-accent: var(--ember); --ci-on-accent: #fff;
+  --ci-land: #ededef; --ci-road: #fff; --ci-road-case: #dcdce0; --ci-water: #d8d9de; --ci-park: #e2e3e5; }
+@media (max-width: 640px) { .steps .ci-zone--spacer { display: none; } }
+/* Тап по шагу запускает его (click). cursor: pointer — страховка для iOS, где click у некликабельного элемента не гарантирован;
+   без серой вспышки на тапе. Только на экранах без наведения; на iOS не проверено. */
+@media (hover: none) { .steps .step:not(.step--end) { cursor: pointer; -webkit-tap-highlight-color: transparent; } }
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.ci-art, .ci-art {
+    --spacing: 0.25rem;
+    --font-weight-medium: 500;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+.ci-art .absolute {
+    position: absolute;
+  }
+.ci-art .inset-0 {
+    inset: 0px;
+  }
+.ci-art .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+.ci-art .bottom-\[-3px\] {
+    bottom: -3px;
+  }
+.ci-art .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+.ci-art .left-\[3px\] {
+    left: 3px;
+  }
+.ci-art .flex {
+    display: flex;
+  }
+.ci-art .inline-block {
+    display: inline-block;
+  }
+.ci-art .h-\[10px\] {
+    height: 10px;
+  }
+.ci-art .h-\[28px\] {
+    height: 28px;
+  }
+.ci-art .w-\[10px\] {
+    width: 10px;
+  }
+.ci-art .w-\[24px\] {
+    width: 24px;
+  }
+.ci-art .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+.ci-art .flex-col {
+    flex-direction: column;
+  }
+.ci-art .items-center {
+    align-items: center;
+  }
+.ci-art .justify-between {
+    justify-content: space-between;
+  }
+.ci-art .justify-center {
+    justify-content: center;
+  }
+.ci-art .gap-1 {
+    gap: var(--spacing);
+  }
+.ci-art .overflow-hidden {
+    overflow: hidden;
+  }
+.ci-art .rounded-\[4px\] {
+    border-radius: 4px;
+  }
+.ci-art .rounded-\[5px\] {
+    border-radius: 5px;
+  }
+.ci-art .rounded-\[6px\] {
+    border-radius: 6px;
+  }
+.ci-art .rounded-\[8px\] {
+    border-radius: 8px;
+  }
+.ci-art .rounded-\[10px\] {
+    border-radius: 10px;
+  }
+.ci-art .rounded-\[12px\] {
+    border-radius: 12px;
+  }
+.ci-art .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+.ci-art .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+.ci-art .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+.ci-art .border-\[1\.5px\] {
+    border-style: var(--tw-border-style);
+    border-width: 1.5px;
+  }
+.ci-art .border-\[2\.5px\] {
+    border-style: var(--tw-border-style);
+    border-width: 2.5px;
+  }
+.ci-art .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+.ci-art .border-\(--ci-accent\) {
+    border-color: var(--ci-accent);
+  }
+.ci-art .border-\(--ci-card\) {
+    border-color: var(--ci-card);
+  }
+.ci-art .border-\(--ci-faint\) {
+    border-color: var(--ci-faint);
+  }
+.ci-art .border-\(--ci-line\) {
+    border-color: var(--ci-line);
+  }
+.ci-art .border-\(--ci-slot-2\) {
+    border-color: var(--ci-slot-2);
+  }
+.ci-art .bg-\(--ci-accent\) {
+    background-color: var(--ci-accent);
+  }
+.ci-art .bg-\(--ci-card\) {
+    background-color: var(--ci-card);
+  }
+.ci-art .bg-\(--ci-faint\) {
+    background-color: var(--ci-faint);
+  }
+.ci-art .bg-\(--ci-ink\) {
+    background-color: var(--ci-ink);
+  }
+.ci-art .bg-\(--ci-line\) {
+    background-color: var(--ci-line);
+  }
+.ci-art .bg-\(--ci-slot\) {
+    background-color: var(--ci-slot);
+  }
+.ci-art .bg-\(--ci-slot-2\) {
+    background-color: var(--ci-slot-2);
+  }
+.ci-art .bg-\(--ci-text\) {
+    background-color: var(--ci-text);
+  }
+.ci-art .bg-\(--ci-zone\) {
+    background-color: var(--ci-zone);
+  }
+.ci-art .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+.ci-art .px-\[5px\] {
+    padding-inline: 5px;
+  }
+.ci-art .px-\[10px\] {
+    padding-inline: 10px;
+  }
+.ci-art .py-\[2px\] {
+    padding-block: 2px;
+  }
+.ci-art .py-\[3px\] {
+    padding-block: 3px;
+  }
+.ci-art .text-center {
+    text-align: center;
+  }
+.ci-art .text-right {
+    text-align: right;
+  }
+.ci-art .text-\[7\.5px\] {
+    font-size: 7.5px;
+  }
+.ci-art .text-\[8\.5px\] {
+    font-size: 8.5px;
+  }
+.ci-art .text-\[8px\] {
+    font-size: 8px;
+  }
+.ci-art .text-\[9\.5px\] {
+    font-size: 9.5px;
+  }
+.ci-art .text-\[9px\] {
+    font-size: 9px;
+  }
+.ci-art .text-\[10\.5px\] {
+    font-size: 10.5px;
+  }
+.ci-art .text-\[10px\] {
+    font-size: 10px;
+  }
+.ci-art .text-\[11\.5px\] {
+    font-size: 11.5px;
+  }
+.ci-art .text-\[11px\] {
+    font-size: 11px;
+  }
+.ci-art .text-\[12px\] {
+    font-size: 12px;
+  }
+.ci-art .text-\[13px\] {
+    font-size: 13px;
+  }
+.ci-art .leading-\[1\.2\] {
+    --tw-leading: 1.2;
+    line-height: 1.2;
+  }
+.ci-art .leading-\[1\.15\] {
+    --tw-leading: 1.15;
+    line-height: 1.15;
+  }
+.ci-art .leading-\[12px\] {
+    --tw-leading: 12px;
+    line-height: 12px;
+  }
+.ci-art .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+.ci-art .tracking-\[0\.04em\] {
+    --tw-tracking: 0.04em;
+    letter-spacing: 0.04em;
+  }
+.ci-art .tracking-\[0\.06em\] {
+    --tw-tracking: 0.06em;
+    letter-spacing: 0.06em;
+  }
+.ci-art .tracking-\[0\.08em\] {
+    --tw-tracking: 0.08em;
+    letter-spacing: 0.08em;
+  }
+.ci-art .tracking-\[0\.12em\] {
+    --tw-tracking: 0.12em;
+    letter-spacing: 0.12em;
+  }
+.ci-art .whitespace-nowrap {
+    white-space: nowrap;
+  }
+.ci-art .text-\(--ci-accent\) {
+    color: var(--ci-accent);
+  }
+.ci-art .text-\(--ci-bg\) {
+    color: var(--ci-bg);
+  }
+.ci-art .text-\(--ci-faint\) {
+    color: var(--ci-faint);
+  }
+.ci-art .text-\(--ci-ink\) {
+    color: var(--ci-ink);
+  }
+.ci-art .text-\(--ci-muted\) {
+    color: var(--ci-muted);
+  }
+.ci-art .text-\(--ci-on-accent\) {
+    color: var(--ci-on-accent);
+  }
+.ci-art .text-\(--ci-slot-2\) {
+    color: var(--ci-slot-2);
+  }
+.ci-art .text-\(--ci-text\) {
+    color: var(--ci-text);
+  }
+.ci-art .uppercase {
+    text-transform: uppercase;
+  }
+.ci-art .tabular-nums {
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
+  }
+.ci-art .opacity-85 {
+    opacity: 85%;
+  }
+.ci-art .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    .ci-art *, .ci-art ::before, .ci-art ::after, .ci-art ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
+    }
+  }
+.ci-art svg { display: block; }
+/* ci-steps:end */
+</style>
 </head>
 <body>
-<header class="hdr hdr--doc"><div class="wrap hdr__in">
-  <a class="logo" href="../../../en/">LMedia</a>
+<!-- chrome:hdr --><header class="hdr"><div class="wrap hdr__in">
+  <a class="logo" href="../../">LMedia</a>
+  <nav class="nav">
+    <a href="../../#services">Services</a><a href="../../#start">Start a business</a><a href="../../#how">How we work</a><a href="../../#faq">FAQ</a><a href="../../guides/">Guide</a>
+  </nav>
   <div class="hdr__end">
     <div class="lang"><a href="../../../gid/nalogi-dlya-ip-v-italii/" hreflang="ru" lang="ru">RU</a><b>EN</b></div>
-    <a class="btn btn--primary btn--pill" href="../../../en/#contact"><span class="btn__long">Book a call</span><span class="btn__short">Call</span></a>
+    <button class="btn btn--secondary btn--menu" type="button" aria-expanded="false" aria-controls="menu"><span class="menu__open">Menu</span><span class="menu__close">Close</span></button>
+    <a class="btn btn--primary btn--pill" href="../../#contact"><span class="btn__long">Book a call</span><span class="btn__short">Call</span></a>
   </div>
-</div></header>
+</div>
+<nav class="menu" id="menu" hidden>
+  <a href="../../#services">Services</a><a href="../../#start">Start a business</a><a href="../../#how">How we work</a><a href="../../#faq">FAQ</a><a href="../../guides/">Guide</a>
+  <div class="lang"><a href="../../../gid/nalogi-dlya-ip-v-italii/" hreflang="ru" lang="ru">RU</a><b>EN</b></div>
+</nav>
+<script>
+/* Меню телефона (кит, «Открытое меню»): панель под шапкой, закрывается той же кнопкой или выбором ссылки;
+   окно 1080 и шире — меню закрыто (кнопки там нет; ds.css, 30.11). */
+(() => {
+  const btn = document.querySelector(".btn--menu"), menu = document.getElementById("menu");
+  const set = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
+  matchMedia("(min-width: 1080px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+})();
+</script>
+</header><!-- /chrome:hdr -->
 <main class="wrap"><article class="doc">
   <a class="tag" href="../">Guide</a> <span class="tag">Taxes</span>
   <h1 class="h2">Taxes in Italy for the self-employed: forfettario or the ordinary regime</h1>
@@ -44,7 +584,126 @@
     <a class="btn btn--primary" href="../../../en/#contact">Book a call</a>
   </div>
   <p class="doc__all"><a class="link" href="../">All guide articles</a></p>
-</article></main>
-<footer class="wrap doc__foot small">LMedia · P.IVA 07452100485 · <a href="../../../en/privacy.html">Privacy policy</a></footer>
+</article>
+<div class="doc-more">
+  <section class="doc-rel">
+    <p class="h3">Read next</p>
+    <div class="panel"><div class="sit sit--2"><div class="card" data-card="06"><span class="step__n">Taxes</span><p class="step__t">How do you file an Italian tax return?</p><a class="link" href="../italian-tax-return-foreigners/" title="The Italian tax return for foreigners and the self-employed">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[20, 28], [80, 28], [80, 76], [94, 76], [94, 148], [6, 148], [6, 76], [20, 76]]" data-gap="24" data-tilt="9"><g class="tiltg" transform="rotate(9 50 140)"><g class="x-letter act act-letter"><rect class="o f" x="20" y="28" width="60" height="72" pathLength="1" style="--k:1"/><g class="x-lab"><text class="" x="27" y="41" font-size="7" letter-spacing="0.8" style="--k:2">AVVISO</text></g><path class="d txt" d="M27 51 H72 M27 58 H66" pathLength="1" style="--k:3"/><text class="" x="27" y="73" font-size="9" style="--k:4">€</text><path class="o" d="M35 73 H62" pathLength="1" style="--k:5"/></g><rect class="o f" x="6" y="76" width="88" height="72" pathLength="1" style="--k:6"/><path class="d" d="M6 76 L50 104 L94 76" pathLength="1" style="--k:7"/><g class="x-window"><rect class="o" x="13" y="106" width="56" height="23" rx="2" pathLength="1" style="--k:8"/><g class="x-lab"><text class="" x="18" y="115.5" font-size="7" style="--k:9">Agenzia delle</text><text class="" x="18" y="124" font-size="7" style="--k:10">Entrate</text></g></g><g class="x-rsticker"><rect class="o f plq" x="72" y="104" width="16" height="24" rx="1.5" pathLength="1" style="--k:11"/><text class="plq-t" x="80" y="115" font-size="9" text-anchor="middle" style="--k:12">R</text><path class="d on-plq" d="M74.5 119 V125 M76.5 119 V125 M77.8 119 V125 M80 119 V125 M82.5 119 V125 M83.8 119 V125 M86 119 V125" pathLength="1" style="--k:13"/></g></g></svg></div><div class="card" data-card="cf"><span class="step__n">Starting a business</span><p class="step__t">How do you get a codice fiscale?</p><a class="link" href="../codice-fiscale-foreigners/" title="Codice fiscale: how to get one as a foreigner">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[2, 66], [98, 66], [98, 132], [2, 132]]" data-tilt="-12"><g class="tiltg" transform="rotate(-12 50 140)"><g class="x-cf act act-cf"><rect class="o f" x="2" y="66" width="96" height="66" rx="2"/><rect class="o t plq" x="2" y="66" width="96" height="14" rx="2"/><text class="plq-t" x="9" y="75.6" font-size="7" letter-spacing="0.8">CODICE FISCALE</text><text class="m" x="9" y="90" font-size="5.5">Cognome</text><text class="" x="36" y="90" font-size="7">ROSSI</text><text class="m" x="9" y="99" font-size="5.5">Nome</text><text class="" x="36" y="99" font-size="7">MARIA</text><path class="d" d="M9 106 H91" /><text class="" x="9" y="118" font-size="8.2" letter-spacing="0.35">RSSMRA85T10A562S</text><path class="d txt" d="M9 125 H52" /></g></g></svg></div></div></div>
+  </section>
+  <section class="doc-about">
+    <p class="h3">Who we are</p>
+    <p class="body">An accountant, a lawyer and a marketer in Florence will explain everything in English.</p>
+    <div class="doc-about__grid"><div class="doc-about__item"><p class="doc-about__t">Legal support</p><p class="small">The lawyer handles contracts, registration and disputes and explains them in English.</p></div><div class="doc-about__item"><p class="doc-about__t">Accounting and taxes</p><p class="small">Partita IVA, tax regime, bookkeeping and payments on the tax calendar.</p></div><div class="doc-about__item"><p class="doc-about__t">Marketing and communication</p><p class="small">Brand, website and press in Italian, so local clients can find and understand you.</p></div></div>
+    <p class="doc-about__more"><a class="link" href="../../../en/#services">All services</a></p>
+  </section>
+</div></main>
+<!-- chrome:ftr --><footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__col ftr__col--brand">
+        <span class="logo">LMedia</span>
+        <p class="body" style="max-width:360px">Legal, accounting and marketing support for businesses in Italy. Florence.</p>
+        <span class="small">We work in Russian, English and Italian.</span>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Services</span>
+        <a href="../../#services">Legal support</a>
+        <a href="../../#services">Accounting and taxes</a>
+        <a href="../../#services">Marketing and communication</a>
+        <a href="../../#start">Start a business in Italy</a>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Contact</span>
+        <span>Piazza Vittorio Veneto, 4, 50123 Firenze</span>
+        <a href="mailto:info@lmedia.it">info@lmedia.it</a>
+        <a href="tel:+393391708112">+39 339 170 8112</a>
+        <span class="ph" hidden>[Telegram / WhatsApp]</span>
+      </div>
+      <div class="ftr__col">
+        <span class="ftr__h">Follow us</span>
+        <a href="../../guides/">Guide to doing business in Italy</a>
+        <span>Telegram channel <span class="ph">[@channel]</span></span>
+        <a href="https://www.instagram.com/lmedia.strategy/" rel="noopener">Instagram @lmedia.strategy</a>
+        <a href="https://www.linkedin.com/company/l-media-agenzia" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="ftr__legal">
+      <span>LMedia · P.IVA 07452100485 · PEC lmedia@pec.it · Sede legale Piazza Vittorio Veneto, 4, 50123 Firenze</span>
+      <span><a href="../../privacy.html">Privacy policy</a> · This site uses no cookies. Form data is stored in the Brevo service and used only to reply to your request and to send the newsletter.</span>
+    </div>
+  </div>
+</footer><!-- /chrome:ftr -->
+<!-- sit-objects:begin -->
+<script>
+/* Блок 3: размер и место предметов в карточках ситуаций (генератор proofs/situations-objects/gen.py --site). */
+"use strict";
+(() => {
+  const H = document.documentElement, grid = document.querySelector(".sit"), cards = [...grid.querySelectorAll(".card")];
+  const inset = () => 12, tiltOn = () => true;   // владелец 07.11: 12 px от правого края, 03 и 06 под наклоном
+  // Подгонка (владелец 07.11: «не обязательно одного размера… примерно одинаковое расстояние до текста»):
+  // каждый предмет — самый большой, чей КОНТУР (многоугольник data-hull, с наклоном) не ближе GAP к строкам текста
+  // и не выше TOP от верха карточки; потом у 01 вытягивается столб, пока таблички не подойдут к тексту на тот же GAP.
+  // Отступ от правого края — H.dataset.inset (владелец 07.11: «чуть левее»); не влез с ним — прижать к краю (вынос).
+  const GAP = 16, MIN = 72, MAX = 170, TOP = 8, BR = 6 / 86, BB = 8 / 120;
+  const inRect = ([x, y], q) => x > q[0] && x < q[2] && y > q[1] && y < q[3];
+  const inPoly = ([x, y], P) => { let o = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) o = !o; } return o; };
+  const cross = (a, b, c, d) => { const f = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    return f(a, b, c) * f(a, b, d) < 0 && f(c, d, a) * f(c, d, b) < 0; };
+  const hits = (P, q) => { const C = [[q[0], q[1]], [q[2], q[1]], [q[2], q[3]], [q[0], q[3]]];
+    if (P.some(p => inRect(p, q)) || C.some(c => inPoly(c, P))) return true;
+    for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length];
+      for (let j = 0; j < 4; j++) if (cross(a, b, C[j], C[(j + 1) % 4])) return true; } return false; };
+  function hull(art, E) {                     // контур в единицах viewBox: верх 01 поднят на E, затем наклон
+    const up = art.dataset.stretch ? +art.dataset.stretch : -1, t = tiltOn() ? +(art.dataset.tilt || 0) : 0;
+    const A = t * Math.PI / 180, cs = Math.cos(A), sn = Math.sin(A);
+    return JSON.parse(art.dataset.hull).map(([x, y]) => { if (y < up) y -= E;
+      const dx = x - 50, dy = y - 140; return [50 + dx * cs - dy * sn, 140 + dx * sn + dy * cs]; });
+  }
+  function place(cw, ch, h, E, ins, P) {      // в координаты карточки: та же раскладка, что ставим в style ниже
+    const s = h / 140, W = 100 * s, Ht = (140 + E) * s, left = cw - (ins ? ins : -W * BR) - W, top = ch + h * BB - Ht;
+    return P.map(([x, y]) => [left + x * s, top + (y + E) * s]);
+  }
+  function fit() {
+    cards.forEach(c => {
+      const art = c.querySelector(".sit-art"), r = c.getBoundingClientRect(), boxes = [[-1e4, -1e4, 1e4, TOP]], G = +(art.dataset.gap || GAP);
+      const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest("svg") ? 2 : 1 });
+      while (w.nextNode()) { if (!w.currentNode.textContent.trim()) continue;
+        const rg = document.createRange(); rg.selectNodeContents(w.currentNode);
+        for (const b of rg.getClientRects()) boxes.push([b.left - r.left - G, b.top - r.top - G, b.right - r.left + G, b.bottom - r.top + G]); }
+      // стрелка ссылки — ::after « →», текстовым узлом её не видно: добавить её ширину после последней строки ссылки
+      const link = c.querySelector(".link");
+      if (link && link.firstChild) { const rg = document.createRange(); rg.selectNodeContents(link.firstChild);
+        const L = [...rg.getClientRects()].pop(), m = document.createElement("span");
+        const ac = getComputedStyle(link, "::after").content;   // « →»; не строка (none/normal) — стрелки нет
+        m.textContent = /^".*"$/.test(ac) ? ac.slice(1, -1) : "";
+        m.style.cssText = "position:absolute;visibility:hidden;white-space:pre"; link.appendChild(m);
+        const aw = m.getBoundingClientRect().width; m.remove();
+        if (L) boxes.push([L.right - r.left - G, L.top - r.top - G, L.right - r.left + aw + G, L.bottom - r.top + G]); }
+      const free = (h, E, ins) => { const P = place(r.width, r.height, h, E, ins, hull(art, E)); return !boxes.some(q => hits(P, q)); };
+      const want = inset();
+      let best = 0, IN = 0, E = 0;
+      for (const ins of want ? [want, 0] : [0]) {
+        for (let h = MAX; h >= MIN; h -= 2) if (free(h, 0, ins)) { best = h; break; }
+        if (best) { IN = ins; break; }
+      }
+      if (best && art.dataset.stretch) for (let e = 2; e <= 200; e += 2) { if (!free(best, e, IN)) break; E = e; }
+      art.toggleAttribute("hidden", !best);   // у SVG нет свойства hidden — только атрибут
+      const tilt = tiltOn() ? +(art.dataset.tilt || 0) : 0;
+      art.querySelector(".tiltg").setAttribute("transform", tilt ? `rotate(${tilt} 50 140)` : "");
+      if (best) { const s = best / 140;
+        art.setAttribute("viewBox", `0 ${-E} 100 ${140 + E}`);
+        art.style.height = ((140 + E) * s).toFixed(1) + "px"; art.style.width = (100 * s).toFixed(1) + "px";
+        art.style.right = (IN ? IN : -(100 * s * BR)).toFixed(1) + "px"; art.style.bottom = -(best * BB).toFixed(1) + "px";
+        if (art.dataset.stretch) { const pole = art.querySelector("[data-pole]");
+          pole.setAttribute("y", 22 - E); pole.setAttribute("height", 130 + E); art.querySelector(".up").setAttribute("transform", `translate(0 ${-E})`); } }
+      art.dataset.inset = IN; art.dataset.h = best; art.dataset.e = E;
+    });
+  }
+  let raf = 0; const refit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+  fit(); grid.classList.add("fit"); new ResizeObserver(refit).observe(grid); document.fonts && document.fonts.ready.then(refit);
+})();
+</script>
+<!-- sit-objects:end -->
 </body>
 </html>
