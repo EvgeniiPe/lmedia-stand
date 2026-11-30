@@ -215,7 +215,7 @@ summary.acc__q::-webkit-details-marker { display: none; }
 html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пункты меню не прячут заголовок под липкой шапкой (владелец 27.11) */
 .hdr { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
 .hdr__in { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; position: relative; }
-@media (min-width: 901px) { .nav { position: absolute; left: 50%; transform: translateX(-50%); } }
+@media (min-width: 1080px) { .nav { position: absolute; left: 50%; transform: translateX(-50%); } }
 .logo { font-family: var(--font-head); font-size: 24px; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); } /* Prata, как заголовки (владелец 27.11) */
 .nav { display: flex; gap: 28px; font-size: 14px; color: var(--text); }
 .hdr__end { display: flex; align-items: center; gap: 20px; }
@@ -223,17 +223,20 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 .lang b { color: var(--ink); font-weight: 500; }
 .lang a { color: var(--meta); text-decoration: none; }
 .lang a:hover { color: var(--ink); }
-/* меню телефона (кит, «Открытое меню»): белая панель под шапкой; ссылки 16/400 --ink через 14; языки — через 6 после ссылок */
+/* меню телефона (кит, «Открытое меню»): белая панель под шапкой; ссылки 16/400 --ink через 14; языки — через 6 после ссылок.
+   До 1079 px — и на планшете: строка ссылок с «Гид» влезает между логотипом и RU/EN только с 1071 (замер 30.11, владелец:
+   «Кнопка «Меню» до ~1080»); на 641–900 раньше не было ни ссылок, ни кнопки. */
 .menu { display: none; }
 .btn--menu[aria-expanded="true"] .menu__open, .btn--menu[aria-expanded="false"] .menu__close { display: none; }
-@media (max-width: 640px) {
-  .menu:not([hidden]) { display: grid; gap: 14px; justify-items: start; padding: 20px 20px 28px; background: #fff; font-size: 16px; }
+@media (max-width: 1079px) {
+  .menu:not([hidden]) { display: grid; gap: 14px; justify-items: start; padding: 20px var(--gutter) 28px; background: #fff; font-size: 16px; }
   .menu a { color: var(--ink); text-decoration: none; }
   .hdr .menu .lang { display: flex; margin-top: 6px; }
   .hdr .menu .lang a { color: var(--meta); }
 }
-@media (max-width: 900px) { .nav { display: none; } }
 .btn__short, .btn--menu { display: none; }
+@media (max-width: 1079px) { .nav { display: none; } .btn--menu { display: inline-flex; } }
+@media (min-width: 641px) { .hdr .menu .lang { display: none; } }   /* RU/EN и так видны в шапке */
 @media (max-width: 640px) { .hdr__end { gap: 8px; } .hdr__end .btn { padding: 12px 14px; } .btn__long, .hdr .lang { display: none; } .btn__short { display: inline; } .btn--menu { display: inline-flex; } }
 
 .ftr { background: var(--panel); border-radius: var(--r-panel) var(--r-panel) 0 0; padding: 64px 0 32px; }
@@ -306,4 +309,23 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
   .doc table, .doc tbody, .doc tr, .doc td { display: block; }
   .doc tr { border-top: 1px solid var(--line); padding: 12px 0; }
   .doc td { border: 0; padding: 2px 0; }
+  .doc td[data-th]::before { content: attr(data-th) ": "; color: var(--ink); }   /* сравнение в 3+ колонки без шапки (28.11) */
 }
+
+/* гид: статья и хаб (build_gid.py, 28.11) — статья в колонке .doc, хаб — карточки блока 3 главной */
+.doc > .tag + .h2 { margin-top: 16px; }
+.doc ol { margin-top: 12px; padding-left: 22px; list-style: decimal; }
+.doc ol li + li { margin-top: 8px; }
+.doc__cta { margin-top: 48px; padding: 32px; border-radius: var(--r-card); background: var(--panel); display: grid; gap: 12px; justify-items: start; }
+.doc__cta .body { margin-top: 0; }
+.doc__cta .btn { margin-top: 8px; }
+.doc__foot { padding: 32px var(--gutter) 48px; border-top: 1px solid var(--line); }
+.doc__foot a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.gid-hub { padding-top: 64px; }
+.gid-hub__lead { max-width: 640px; margin: 16px 0 32px; }
+.gid-hub .sit .card { min-height: 233px; }   /* = высота ряда карточек блока 3 на главной (замер 28.11): рисунок в углу не меньше, чем там (владелец 28.11) */
+@media (min-width: 641px) and (max-width: 900px) { .gid-hub .sit .card { min-height: 290px; } }   /* две колонки: там ряд главной выше (287 на 700, замер 28.11) */
+@media (min-width: 901px) { html[lang="en"] .gid-hub .sit .card { min-height: 260px; } }   /* EN-главная: ряд блока 3 выше (260 на 1280–1920, замер 28.11) */
+.gid-filter { margin: 0 0 24px; }                     /* фильтр по темам над карточками хаба (30.11) */
+.gid-hub .sit .card[hidden] { display: none; }        /* .sit .card — flex: без этого [hidden] не прячет */
+@media (max-width: 640px) { .gid-hub { padding-top: 40px; } .doc__cta { padding: 24px; } }
