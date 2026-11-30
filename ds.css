@@ -321,6 +321,49 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 .doc__cta .body { margin-top: 0; }
 .doc__cta .btn { margin-top: 8px; }
 .doc__all { margin-top: 24px; }   /* «Все статьи гида →» под плашкой (владелец 30.11) */
+
+/* Оглавление статьи гида и прогресс чтения (01.12, владелец: вариант B; проба proofs/gid-toc/gen.py, сборка build_gid.py) */
+.doc__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.doc .doc__tags + .h2 { margin-top: 16px; }
+.doc h2[id] { scroll-margin-top: 24px; }   /* + html scroll-padding-top 72 (шапка) = заголовок 24 под шапкой */
+.toc a { color: inherit; text-decoration: none; transition: color 120ms ease-out, border-color 120ms ease-out; }
+.toc a:hover { color: var(--ink); }
+.toc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.toc__label { font: 500 13px/1 var(--font); color: var(--meta); }
+@media (min-width: 1080px) { .toc-s .toc__label { line-height: 24px; } }   /* строка 24: середина буквы на уровне середины плашек-тегов (A) и первой строки вступления (B) */
+.doc .toc ul, .doc .toc ol { list-style: none; padding: 0; margin: 0; }
+.doc .toc li + li { margin-top: 0; }
+/* полоса прогресса: нижний край липкой шапки, поверх неё (высота шапки не меняется), без JS не видна */
+.rp { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none; display: none; }
+.rp i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+html.js .rp { display: block; }
+/* B — слева, нумерованный список (анатомия «next»: номер 13/500 в колонке 28, 12 до текста); прогресс — в рельсе списка */
+.toc-m { margin-top: 24px; }
+.toc-m .toc--b li a { padding: 8px 0; }   /* пункт на телефоне 40 px, был 32 (критик 01.12) */
+.doc b, .doc strong { font-weight: 500; }   /* **жирный** в статьях — 500, кит знает только 400/500 (критик 01.12: было 700) */
+.toc-m .acc:last-child { border-bottom: 1px solid var(--line); }
+.toc-m .acc__a { padding: 0 0 24px; }
+.doc .toc-s + .body, .doc .toc-s + p { margin-top: 24px; }   /* между блоком и текстом стоит скрытый широкий список — сосед .toc-s (критик 01.12: было 12) */
+.toc--b li a { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 4px 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+.toc--b li a b { font: 500 13px/24px var(--font); color: var(--meta); transition: color 120ms ease-out; }
+.toc-s { display: none; }
+@media (min-width: 1080px) {
+  .toc-m { display: none; }
+  .doc--toc { max-width: none; display: grid; grid-template-columns: 200px minmax(0, 760px); column-gap: 40px; justify-content: start; align-items: start; }
+  .doc--toc > * { grid-column: 2; }
+  .doc--toc > .doc__tags, .doc--toc > .h2, .doc--toc > .small { grid-column: 1 / -1; }
+  .doc--toc > .toc-s { display: block; grid-column: 1; grid-row: 4 / span 200; position: sticky; top: 96px; margin-top: 48px;
+                       max-height: calc(100vh - 120px); overflow: auto; }
+  .doc--toc > .toc-s + .body, .doc--toc > .toc-s + p { margin-top: 48px; }
+  .toc-s__list { margin-top: 16px; position: relative; padding-left: 16px; }
+  .toc-s__list::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .toc-s .rail { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--ink); display: none; }
+  html.js .toc-s .rail { display: block; }
+  .toc-s li a { font-size: 14px; color: var(--meta); }
+  .toc-s li a[aria-current], .toc-s li a[aria-current] b { color: var(--ink); }
+  html.js .rp--b { display: none; }   /* на широком прогресс — в рельсе оглавления */
+}
+@media (min-width: 1200px) { .doc--toc { grid-template-columns: 232px minmax(0, 760px); column-gap: 64px; } }
 /* под статьёй (владелец 30.11): «Читайте также» — две карточки хаба, «Кто мы» — три направления с главной; колонка как у статьи */
 .doc-more { padding: 64px 0 var(--section); display: grid; gap: 64px; }          /* шире колонки статьи: карточкам нужен простор */
 .doc:has(+ .doc-more) { padding-bottom: 0; }                                        /* иначе между статьёй и блоками два отступа секции */
