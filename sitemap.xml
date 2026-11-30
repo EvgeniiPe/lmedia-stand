@@ -12,4 +12,88 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/"/>
   </url>
+  <url>
+    <loc>https://lmedia.it/gid/codice-fiscale-kak-poluchit/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/codice-fiscale-kak-poluchit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/codice-fiscale-foreigners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/codice-fiscale-kak-poluchit/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/ip-ili-srl-v-italii/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/ip-ili-srl-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/partita-iva-or-srl-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/ip-ili-srl-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/kak-otkryt-partita-iva/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-partita-iva-italy-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/kak-zaregistrirovat-firmu-v-italii/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-zaregistrirovat-firmu-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/register-company-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-zaregistrirovat-firmu-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/nalogi-dlya-ip-v-italii/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/taxes-self-employed-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/nalogovaya-deklaraciya-v-italii/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/nalogovaya-deklaraciya-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/italian-tax-return-foreigners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/nalogovaya-deklaraciya-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/codice-fiscale-foreigners/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/codice-fiscale-kak-poluchit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/codice-fiscale-foreigners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/codice-fiscale-kak-poluchit/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/italian-tax-return-foreigners/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/nalogovaya-deklaraciya-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/italian-tax-return-foreigners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/nalogovaya-deklaraciya-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/open-partita-iva-italy-foreigner/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-partita-iva-italy-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/partita-iva-or-srl-italy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/ip-ili-srl-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/partita-iva-or-srl-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/ip-ili-srl-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/register-company-italy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-zaregistrirovat-firmu-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/register-company-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-zaregistrirovat-firmu-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/taxes-self-employed-italy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/taxes-self-employed-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/"/>
+  </url>
 </urlset>
