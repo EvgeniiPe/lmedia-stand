@@ -59,6 +59,13 @@
   .sit .card { display: flex; flex-direction: column; gap: 16px; }
   .sit .step__t { margin-top: 0; text-wrap: balance; }
   .sit .link { padding-top: 4px; margin-top: auto; }
+  /* 04.12: из карточки «Маркетинг» — на отдельную страницу маркетинга (it/ и en/marketing/, разбор 03.12 п.10: ссылок с главных
+     не было). Ссылки — текстовые (подчёркивание --faint, при наведении — цветом текста), без стрелки: их две в строке */
+  .svc-more { margin-top: 16px; font: 400 14px/1.5 var(--font); color: var(--meta); }
+  .svc-more a { font-weight: 500; color: var(--ink); text-decoration: underline 1px var(--faint); text-underline-offset: 3px; }
+  .svc-more a:hover { text-decoration-color: currentColor; }
+  .svc-more__l { white-space: nowrap; }   /* обе ссылки с точкой переносятся вместе — без «· на английском» в начале строки */
+  .svc-more a:focus-visible { outline: none; text-decoration-thickness: 2px; text-decoration-color: currentColor; }
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
   .steps .step { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; }
   .steps .step__d { margin-bottom: 14px; }
@@ -1690,6 +1697,7 @@
         <li><svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" />
   <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg><span>Checking “green” claims in advertising <i>(EU rule from 27.09.2026)</i></span></li>
       </ul>
+      <p class="svc-more">Our marketing page: <span class="svc-more__l"><a href="../it/" hreflang="it">in Italian</a> · <a href="marketing/" hreflang="en">in English</a></span></p>
       </div>
     </div>
   </div>
