@@ -49,7 +49,9 @@ main { overflow-x: clip; }
 @media (max-width: 1100px) { .hero__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "text text" "left right"; gap: 32px 24px; }
   .hero__fig svg { height: 380px; } }
 @media (max-width: 640px) { .hero { padding-top: 32px; } .hero__text { gap: 20px; } .hero__top { gap: 24px 12px; }
-  .hero__fig svg { height: 240px; } }
+  /* 05.12, владелец: «моб версию доработать — текст и потом только два здания, может их убрать, не оч смотрится»: на телефоне
+     лавки уходили под текст и обрезались низом экрана (390×844: с 626 по 866 px) — до 640 px их нет */
+  .hero__fig { display: none; } }
 /* рисунки — вектор генерации (владелец 02.12: «сделать в svg»): залитые пути цвета --meta, линии (класс k) обведены +0,6 px —
    иначе ужатая генерация даёт линию в полпикселя («слишком тонкие линии»). С JS проявляются маской снизу вверх;
    без JS, reduced-motion и печать — сразу */
