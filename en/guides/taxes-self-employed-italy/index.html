@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taxes in Italy for the self-employed: forfettario or the ordinary regime — LMedia</title>
+<title>Italy self-employed taxes: forfettario or ordinary — LMedia</title>
 <meta name="description" content="What a self-employed person with a partita IVA pays in Italy in 2026: forfettario vs the ordinary regime, tax rates, INPS contributions and deadlines.">
 <link rel="canonical" href="https://lmedia.it/en/guides/taxes-self-employed-italy/">
 <link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/nalogi-dlya-ip-v-italii/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LMedia">
-<meta property="og:title" content="Taxes in Italy for the self-employed: forfettario or the ordinary regime — LMedia">
+<meta property="og:title" content="Italy self-employed taxes: forfettario or ordinary — LMedia">
 <meta property="og:description" content="What a self-employed person with a partita IVA pays in Italy in 2026: forfettario vs the ordinary regime, tax rates, INPS contributions and deadlines.">
 <meta property="og:url" content="https://lmedia.it/en/guides/taxes-self-employed-italy/">
 <meta property="og:locale" content="en_US">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://lmedia.it/img/og/en-taxes-self-employed-italy.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Taxes in Italy for the self-employed: forfettario or the ordinary regime — LMedia">
+<meta property="og:image:alt" content="Italy self-employed taxes: forfettario or ordinary — LMedia">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Taxes in Italy for the self-employed: forfettario or the ordinary regime","description":"What a self-employed person with a partita IVA pays in Italy in 2026: forfettario vs the ordinary regime, tax rates, INPS contributions and deadlines.","inLanguage":"en","dateModified":"2026-11-28T00:00:00+01:00","mainEntityOfPage":"https://lmedia.it/en/guides/taxes-self-employed-italy/","url":"https://lmedia.it/en/guides/taxes-self-employed-italy/","author":{"@type":"Organization","@id":"https://lmedia.it/#org","name":"LMedia","url":"https://lmedia.it/"},"publisher":{"@type":"Organization","@id":"https://lmedia.it/#org","name":"LMedia","url":"https://lmedia.it/"},"image":["https://lmedia.it/img/og/en-taxes-self-employed-italy.png"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LMedia","item":"https://lmedia.it/en/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://lmedia.it/en/guides/"},{"@type":"ListItem","position":3,"name":"Taxes in Italy for the self-employed: forfettario or the ordinary regime","item":"https://lmedia.it/en/guides/taxes-self-employed-italy/"}]}</script>
@@ -58,6 +58,13 @@
   .sit .card { display: flex; flex-direction: column; gap: 16px; }
   .sit .step__t { margin-top: 0; text-wrap: balance; }
   .sit .link { padding-top: 4px; margin-top: auto; }
+  /* 04.12: из карточки «Маркетинг» — на отдельную страницу маркетинга (it/ и en/marketing/, разбор 03.12 п.10: ссылок с главных
+     не было). Ссылки — текстовые (подчёркивание --faint, при наведении — цветом текста), без стрелки: их две в строке */
+  .svc-more { margin-top: 16px; font: 400 14px/1.5 var(--font); color: var(--meta); }
+  .svc-more a { font-weight: 500; color: var(--ink); text-decoration: underline 1px var(--faint); text-underline-offset: 3px; }
+  @media (hover: hover) { .svc-more a:hover { text-decoration-color: currentColor; } }
+  .svc-more__l { white-space: nowrap; }   /* обе ссылки с точкой переносятся вместе — без «· на английском» в начале строки */
+  .svc-more a:focus-visible { outline: none; text-decoration-thickness: 2px; text-decoration-color: currentColor; }
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
   .steps .step { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; }
   .steps .step__d { margin-bottom: 14px; }
