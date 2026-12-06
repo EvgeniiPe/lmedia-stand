@@ -315,6 +315,11 @@ html { scroll-padding-top: 72px; } /* = высота шапки .hdr__in: пун
 .doc td { vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); }
 .doc td:first-child { color: var(--ink); }
 .doc a:not(.btn) { color: inherit; }   /* кнопки в статье — свой цвет (вино): иначе текст кнопки серый на вине (владелец 30.11) */
+/* ссылки в тексте статей, хабов и политики (владелец 06.12: «ссылки в статьях сделаем видимыми») — как ссылка в подписи
+   чекбокса и строке политики: цвет текста, всегда подчёркнута 1px --faint, отступ 3; при наведении линия --ink.
+   Оглавление, теги, кнопки и «Все статьи» (.link) — со своим видом, их не трогать: .doc a специфичнее, чем .toc a */
+.doc a:not(.btn, .tag, .link):not(.toc a) { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--faint); text-underline-offset: 3px; transition: text-decoration-color .12s ease-out; }
+@media (hover: hover) { .doc a:not(.btn, .tag, .link):not(.toc a):hover { text-decoration-color: var(--ink); } }
 @media (max-width: 640px) {
   .doc { padding-top: 40px; }
   .doc thead { display: none; }
