@@ -394,6 +394,7 @@ html.js .rp { display: block; }
 .doc__foot a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
 .gid-hub { padding-top: 64px; }
 .gid-hub__lead { max-width: 640px; margin: 16px 0 32px; }
+.doc.gid-hub__intro { padding: 0; margin-top: 64px; }   /* текст под карточками хаба (06.12): колонка статьи без её отступов страницы; 64 от карточек — с .doc .h3 (48) отступы схлопываются в больший */
 .gid-hub .sit .card { min-height: 233px; }   /* = высота ряда карточек блока 3 на главной (замер 28.11): рисунок в углу не меньше, чем там (владелец 28.11) */
 @media (min-width: 641px) and (max-width: 900px) { .gid-hub .sit .card { min-height: 290px; } }   /* две колонки: там ряд главной выше (287 на 700, замер 28.11) */
 @media (min-width: 901px) { html[lang="en"] .gid-hub .sit .card { min-height: 260px; } }   /* EN-главная: ряд блока 3 выше (260 на 1280–1920, замер 28.11) */
