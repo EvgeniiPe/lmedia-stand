@@ -174,7 +174,9 @@ main { overflow-x: clip; }
 @media (max-width: 900px) { .lv-end { grid-template-columns: 1fr; gap: 32px; } }
 @media (prefers-reduced-motion: reduce) { .js .lv-txt > li, .js .lv-side li, .js #services .a-el, .js #services .lv-p, .lv-count i, .mk-mini, .js .lv-end .lv__lit { transition: none; } }
 @media print { .js .lv-end .lv__lit { opacity: 1; } }
-.mk-cta { display: grid; gap: 8px; justify-items: start; }
+/* кнопки связи в ряд (владелец 06.12: «кнопки сделать не друг за другом, а в ширину»); не хватает строки — вторая
+   переносится вниз, как у кнопок первого экрана (.hero__cta) */
+.mk-cta { display: flex; flex-wrap: wrap; gap: 8px; }
 /* «Lo studio» (04.12): серая панель с двумя карточками в ряд, как блок подписки главной — h3 → текст, равной высоты; вторая —
    довод «одна команда» (была справа в «Per chi»). ≤ 640 — одна колонка (ds.css .grid-2) */
 /* слева предмет на всю высоту заголовка и текста (колонка 96, ≤ 640 — 64), справа заголовок и текст; при наведении на
