@@ -25,7 +25,7 @@
 <link rel="icon" href="../../img/icon/lm-favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../../img/icon/lm-icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../../img/icon/lm-apple-touch-icon.png">
-<link rel="stylesheet" href="../../ds.css?v=0cd43ee8e4">
+<link rel="stylesheet" href="../../ds.css?v=ded6ed2a90">
 <style>
 /* первый экран — те же правила, что у главной (build_landing.py, <style> страницы), без картинки города */
 .hero { padding-top: 64px; padding-bottom: var(--section); }
@@ -156,7 +156,7 @@ main { overflow-x: clip; }
 .mk-steps .step__d { margin-bottom: 20px; }
 .mk-mini { margin-top: auto; background: var(--card); border-radius: 12px; padding: 14px; rotate: var(--r);
   box-shadow: 0 0 0 1px rgba(6,7,10,.05), 0 2px 8px rgba(6,7,10,.07), 0 10px 20px -10px rgba(6,7,10,.18); transition: rotate .5s cubic-bezier(.23,1,.32,1); }
-.step:hover .mk-mini { rotate: 0deg; }
+@media (hover: hover) { .step:hover .mk-mini { rotate: 0deg; } }
 .mk-mini__t { padding-bottom: 8px; border-bottom: 1px solid var(--line); font: 600 12px/1.3 var(--font); color: var(--ink); }
 .mk-mini svg { display: block; width: 100%; height: auto; margin-top: 10px; }
 .mk-mini svg * { vector-effect: non-scaling-stroke; }
@@ -196,7 +196,7 @@ main { overflow-x: clip; }
 .mk-art .plq { fill: var(--ember); stroke: var(--ember); }
 .mk-art .plq-t { fill: #fff; }
 .mk-art .vcard { transform-box: fill-box; transform-origin: center; transform: rotate(var(--r)); transition: transform .3s cubic-bezier(.23, 1, .32, 1) calc(var(--i) * 40ms); }
-.mk-studio .card:hover .vcard { transform: translateX(var(--dx)) rotate(0deg); }
+@media (hover: hover) { .mk-studio .card:hover .vcard { transform: translateX(var(--dx)) rotate(0deg); } }
 @media (max-width: 900px) { .mk-studio .card { grid-template-columns: minmax(0, 1fr); gap: 16px; } .mk-art { width: 86px; height: 120px; } }
 @media (prefers-reduced-motion: reduce) { .mk-art .vcard { transition: none; } }
 /* «Per chi» (04.12): шесть строк сеткой 3 × 2 (≤ 900 — 2 × 3, ≤ 640 — столбец), линия сверху у каждой и снизу у последнего ряда */
