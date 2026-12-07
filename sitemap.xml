@@ -19,16 +19,40 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/codice-fiscale-kak-poluchit/"/>
   </url>
   <url>
+    <loc>https://lmedia.it/gid/inps-dlya-inostrancev/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/inps-dlya-inostrancev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/inps-italy-foreigners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/inps-dlya-inostrancev/"/>
+  </url>
+  <url>
     <loc>https://lmedia.it/gid/ip-ili-srl-v-italii/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/ip-ili-srl-v-italii/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/partita-iva-or-srl-italy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/ip-ili-srl-v-italii/"/>
   </url>
   <url>
+    <loc>https://lmedia.it/gid/kak-otkryt-internet-magazin-v-italii/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-internet-magazin-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/online-business-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-internet-magazin-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/kak-otkryt-magazin-v-italii/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-magazin-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-shop-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-magazin-v-italii/"/>
+  </url>
+  <url>
     <loc>https://lmedia.it/gid/kak-otkryt-partita-iva/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-partita-iva-italy-foreigner/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/gid/kak-otkryt-restoran-v-italii/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-restoran-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-restaurant-cafe-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-restoran-v-italii/"/>
   </url>
   <url>
     <loc>https://lmedia.it/gid/kak-zaregistrirovat-firmu-v-italii/</loc>
@@ -61,16 +85,40 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/codice-fiscale-kak-poluchit/"/>
   </url>
   <url>
+    <loc>https://lmedia.it/en/guides/inps-italy-foreigners/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/inps-dlya-inostrancev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/inps-italy-foreigners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/inps-dlya-inostrancev/"/>
+  </url>
+  <url>
     <loc>https://lmedia.it/en/guides/italian-tax-return-foreigners/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/nalogovaya-deklaraciya-v-italii/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/italian-tax-return-foreigners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/nalogovaya-deklaraciya-v-italii/"/>
   </url>
   <url>
+    <loc>https://lmedia.it/en/guides/online-business-italy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-internet-magazin-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/online-business-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-internet-magazin-v-italii/"/>
+  </url>
+  <url>
     <loc>https://lmedia.it/en/guides/open-partita-iva-italy-foreigner/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-partita-iva-italy-foreigner/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-partita-iva/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/open-restaurant-cafe-italy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-restoran-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-restaurant-cafe-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-restoran-v-italii/"/>
+  </url>
+  <url>
+    <loc>https://lmedia.it/en/guides/open-shop-italy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://lmedia.it/gid/kak-otkryt-magazin-v-italii/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lmedia.it/en/guides/open-shop-italy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lmedia.it/gid/kak-otkryt-magazin-v-italii/"/>
   </url>
   <url>
     <loc>https://lmedia.it/en/guides/partita-iva-or-srl-italy/</loc>
