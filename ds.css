@@ -405,10 +405,11 @@ html.js .rp { display: block; }
 @media (min-width: 901px) { html[lang="en"] .gid-hub .sit .card { min-height: 260px; } }   /* EN-главная: ряд блока 3 выше (260 на 1280–1920, замер 28.11) */
 .gid-filter { margin: 0 0 24px; }                     /* фильтр по темам над карточками хаба (30.11) */
 .gid-hub .sit .card[hidden] { display: none; }        /* .sit .card — flex: без этого [hidden] не прячет */
-/* свои рисунки гида (gid/art/*.svg, 30.11): по наведению карточка codice fiscale выпрямляется, печать SRL опускается на оттиск */
+/* свои рисунки гида (gid/art/*.svg, 30.11): по наведению карточка codice fiscale выпрямляется, печать SRL опускается на оттиск, монета INPS уходит в прорезь копилки (06.12) */
 .sit-art .act-cf { transform-origin: 50% 50%; }
 @media (hover: hover) {
   .sit .card:hover .act-cf { transform: rotate(7deg) translateY(-3px); }
   .sit .card:hover .act-stamp { transform: translateY(5px); }
+  .sit .card:hover .act-coin { transform: translateY(24px); }
 }
 @media (max-width: 640px) { .gid-hub { padding-top: 40px; } .doc__cta { padding: 24px; } }
