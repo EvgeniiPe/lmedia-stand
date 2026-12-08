@@ -163,6 +163,182 @@
   .sit .card:hover .act-letter { transform: translateY(-8px); }
 }
 /* sit-objects:end */
+/* sit-lead:begin */
+/* Блок 3 на главной (владелец 08.12: «да» на круг 7, вариант а): карточка 01 на весь ряд — вопрос, вывеска справа и шесть
+   ссылок строками с иконками Lucide; 04–06 на телефоне — рисунок под ссылкой; > 640 все ряды одной высоты. Источник —
+   data/card01-links-2026-12-07/ (r5/lead.css, r5/slot.css, r6/r6.css, r7/r7.css; стенд — variant-card01-links-r7.html#v-a).
+   Всё под .sit--lead: хабы гида берут эти стили и скрипт, но класса не знают. «Указатель», «ключи», «плитки» в комментариях
+   ниже — прежние круги: рисунок 01 теперь вывеска, ссылки — строки (.sit--r6r). */
+/* ── Т, четвёртый круг: только для .sit--lead (модификатор, который получил бы лишь лендинг; гид и хаб его не знают) ──
+   Сетка: 6 долей, зазор --gap-card. 01 — весь ряд; 02–04 по 2 доли (= ширина колонки сегодня); 05 и 06 по 3 доли.
+   ≤ 900: 2 колонки — 01 и 06 во всю ширину, 02+03, 04+05. ≤ 640: одна колонка. */
+  .sit--lead { grid-template-columns: repeat(6, minmax(0, 1fr)); container-type: inline-size; }
+  .sit--lead > .card:nth-child(n) { grid-column: span 2; }
+  .sit--lead > .card:nth-child(1) { grid-column: 1 / -1; }
+  .sit--lead > .card:nth-child(n+5) { grid-column: span 3; }
+  @media (max-width: 900px) {
+    .sit--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sit--lead > .card:nth-child(n) { grid-column: span 1; }
+    .sit--lead > .card:nth-child(1), .sit--lead > .card:nth-child(6) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .sit--lead { grid-template-columns: minmax(0, 1fr); }
+    .sit--lead > .card:nth-child(n) { grid-column: auto; }
+  }
+/* Вопрос карточки шире колонки держит ширину строки одной колонки (100cqw — ширина сетки): переносится как сегодня. */
+  .sit--lead > .card:nth-child(n+5) .step__t { max-width: calc((100cqw - 2 * var(--gap-card)) / 3 - 56px); }
+  @media (max-width: 900px) {
+    .sit--lead > .card:nth-child(n+5) .step__t { max-width: none; }
+    .sit--lead > .card:nth-child(6) .step__t { max-width: calc((100cqw - var(--gap-card)) / 2 - 56px); }
+  }
+  @media (max-width: 640px) { .sit--lead > .card:nth-child(6) .step__t { max-width: none; } }
+/* Все ряды, включая ряд 01, — одной высоты (> 640; владелец 08.12: «01 должна быть такой же, как 02, они вообще должны быть одинаковы по высоте»). */
+  @media (min-width: 641px) { .sit--lead { grid-auto-rows: 1fr; } }
+
+/* Карточка 01. Шапка (.sit-head: номер, вопрос, указатель) — без своей коробки (display: contents), пока плитки
+   стоят слева, а указатель у правого края карточки, как сегодня. Плитки — §6 маленькая карточка списка
+   (радиус 24, поле 24, рамка 1px --line, как .card-sm), подпись §7 Text link 14/500 --ink, стрелка у правого края.
+   Зазор между плитками 12 (§4). Ширина плиток — по самой длинной подписи, но не шире, чем оставляет место
+   указателю размера 170 (--art: 0,95 его ширины + 12 от края + 16 до плитки − поле карточки); не влезла — подпись
+   переносится, указатель не сжимается. */
+/* Контур плитки (08.12, по риску критика r4): настоящая рамка 1px --line вместо inset-тени — в forced colors тень
+   пропадает, рамка нет. Поле 23 + рамка 1 = те же 24 от края до подписи (на ≤ 376: 19 + 1 = 20), вид пиксель в пиксель прежний. */
+  .sit--lead { --art: 116px; }
+  .sit--lead .sit-head { display: contents; }
+  .sit--lead .sit-tiles { list-style: none; margin: auto 0 0; padding: 4px 0 0; display: grid; gap: var(--gap-card);
+    grid-template-columns: repeat(2, minmax(0, 1fr)); width: max-content; max-width: calc(100% - var(--art)); }
+  @media (min-width: 1000px) { .sit--lead .sit-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .sit--lead .sit-tiles li { display: flex; min-width: 0; }
+  .sit--lead .sit-tile { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 23px;
+    border-radius: var(--r-small); background: var(--card); border: 1px solid var(--line);
+    font: 500 14px/1.4 var(--font); color: var(--ink); text-decoration: none;
+    transition: border-color .12s ease-out; }
+  .sit--lead .sit-tile::after { content: "→"; }
+  .sit--lead .sit-tile > span { min-width: 0; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  @media (hover: hover) {
+    .sit--lead .sit-tile:hover { border-color: var(--faint); }
+    .sit--lead .sit-tile:hover > span { text-decoration-line: underline; }
+  }
+  .sit--lead .sit-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ≤ 640 (телефон): плитки 2×2 во всю ширину карточки. Указатель сбоку от плиток не помещается (при поле 24
+   подписи остаётся 25 px на 360), поэтому он стоит в шапке — справа от вопроса, на плитках: шапка — его содержащий блок
+   (position: relative, во всю ширину карточки), её низ — верх плиток; столб уходит за верхнюю плитку, как сегодня за
+   нижний край карточки. Вопрос уже карточки на место указателя. */
+  @media (max-width: 640px) {
+    .sit--lead { --art: 124px; }
+    .sit--lead > .card:first-child { gap: 0; }
+    .sit--lead .sit-head { display: flex; flex-direction: column; gap: 16px; position: relative;
+      margin: 0 -20px; padding: 0 20px 20px; min-height: var(--head-min, 0px); }
+    .sit--lead .sit-head .step__t { max-width: calc(100% - var(--head-art, 100px)); }
+    .sit--lead .sit-tiles { width: auto; max-width: none; padding-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+/* 500–640: вопрос встаёт в 2 строки, и шапка (98) мала для указателя сегодняшнего размера (до 170): шапка не ниже 152
+   (0,844 · 170 + 8 — верх контура указателя над полом блока плюс 8 сверху), место справа под указатель 170 — 124. */
+  @media (min-width: 500px) and (max-width: 640px) { .sit--lead .sit-head { --head-min: 152px; --head-art: 124px; } }
+
+/* Карточки шире колонки (05 и 06 > 900, 06 на 641–900): справа от вопроса пусто, поэтому потолок размера рисунка
+   у них выше (подгонка читает --fit-max; сегодня потолок 170 у всех): рисунок растёт, пока не подойдёт к тексту на 16 (06: 24). */
+  .sit--lead > .card:nth-child(n+5) .sit-art { --fit-max: 210; }
+  @media (max-width: 900px) { .sit--lead > .card:nth-child(5) .sit-art { --fit-max: initial; } }
+  @media (max-width: 640px) { .sit--lead > .card:nth-child(6) .sit-art { --fit-max: initial; } }
+
+/* ≤ 640: стрелка идёт за подписью (как у ссылки §7 Text link), а не у правого края: при поле 24 в плитке 2×2 колонка
+   стрелки отнимала у подписи 22 px, и неразрывные куски («Как открыть», «Restaurant», «Интернет-») наезжали на стрелку
+   на 360–416 (замер r4/tile_fit_r4.py). 641–720: место указателю 100 вместо 116 (сегодня там указатель не выше 104),
+   чтобы «Как открыть» не наезжало на стрелку на 642–644. */
+  @media (max-width: 640px) {
+    .sit--lead .sit-tile { justify-content: flex-start; }
+    .sit--lead .sit-tile::after { content: none; }
+    .sit--lead .sit-tile > span::after { content: "\00a0→"; }
+  }
+  @media (min-width: 641px) and (max-width: 720px) { .sit--lead { --art: 100px; } }
+/* Исключение (нужно слово владельца): ≤ 376 поле плитки по бокам 20 (сверху и снизу 24). При 24 неразрывное
+   «Как открыть» (короткое слово привязано к следующему, §3) выходит за поле на 8 px на 360–374, «или кафе» — на 2 на 360–362,
+   EN — на 1 на 360 (замер r4/tile_fit_r4.py). 20 — поле карточки на телефоне (§4). */
+  @media (max-width: 376px) { .sit--lead .sit-tile { padding: 23px 19px; } }
+/* ── Пятый круг (08.12): на телефоне рисунок карточки — ПОД ссылкой, справа, в полный размер; карточка растёт снизу. ──
+   Слово владельца: рисунки не уменьшать и не упрощать, место давать карточке. Только ≤ 640 (сетка в одну колонку):
+   641–900 — ряды общей высоты (1fr), рост одной карточки поднял бы все ряды; там «нет рисунка» — как сегодня (§7, принято владельцем).
+   --fit-slot — размер предмета (170 = потолок подгонки MAX); скрипт ставит предмет 12 от правого края, ссылку считает
+   препятствием во всю ширину и пишет карточке --slot-pad = видимая высота предмета над низом + его зазор (16; у 06 — 24).
+   Без JS предметов ниже 1280 нет вовсе (.sit:not(.fit)), --slot-pad не задан — поле карточки обычное (20).
+   .sit--slot4 — карточки 04–06 (решение владельца 08.12). */
+  @media (max-width: 640px) {
+    .sit--slot4 > .card:nth-child(n+4) .sit-art { --fit-slot: 170; }
+    .sit--slot4 > .card:nth-child(n+4) { padding-bottom: var(--slot-pad, var(--pad-card)); }
+  }
+/* ── Шестой круг (08.12): шесть ссылок с иконками в карточке 01. Всё — только под .sit--r6. ──
+   Иконка — Lucide 1.70.0 (набор сайта, §Icon: линия 1.5, --text, без заливки), 20 — размер строк списка §7 List row;
+   12 до подписи. Стрелка идёт за подписью (§7 Text link «текст →»), а не у края: у шести узких ссылок колонка стрелки
+   отнимала бы место у подписи. */
+  .sit--r6 .sit-ico { display: block; flex: none; width: 20px; height: 20px; fill: none; stroke: var(--text); stroke-width: 1.5;
+    stroke-linecap: round; stroke-linejoin: round; }
+  .sit--lead.sit--r6 .sit-tile::after { content: none; }
+  .sit--lead.sit--r6 .sit-tile > span::after { content: "\00a0→"; }
+/* Подписи ссылок — не абзацы: перенос обычный, не pretty (li в ds.css — pretty; Safari при pretty ломал
+   «Sole trader (partita IVA)» и «(P. IVA)» в 3 строки там, где Chrome — в 2; замер wk-r6.json). */
+  .sit--lead.sit--r6 .sit-tile { text-wrap: wrap; }
+
+
+/* 6r · строки: §7 List row (линия 1px --line сверху, поле 12 сверху и снизу, иконка 20 по центру строки, 12 до текста) с подписью
+   §7 Text link 14/500 --ink + →; под последним рядом — линия, как в блоке 8. Колонки 24 друг от друга: 1 (≤ 640), 2 (641–999),
+   3 (≥ 1000). Фон --card: на телефоне ключи стоят на первой строке и уходят за неё, как указатель за плитку. */
+  .sit--lead.sit--r6r .sit-tiles { column-gap: 48px; row-gap: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1000px) { .sit--lead.sit--r6r .sit-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .sit--lead.sit--r6r .sit-tiles { grid-template-columns: minmax(0, 1fr); } }
+  .sit--lead.sit--r6r .sit-tile { padding: 16px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--card);
+    flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+  .sit--lead.sit--r6r .sit-tiles li:nth-last-child(-n+2) .sit-tile { border-bottom: 1px solid var(--line); }
+  @media (min-width: 1000px) { .sit--lead.sit--r6r .sit-tiles li:nth-last-child(-n+3) .sit-tile { border-bottom: 1px solid var(--line); } }
+  @media (max-width: 640px) { .sit--lead.sit--r6r .sit-tiles li:nth-last-child(2) .sit-tile { border-bottom: 0; } }
+  @media (hover: hover) { .sit--lead.sit--r6r .sit-tile:hover { border-color: var(--line); } }
+  .sit--lead.sit--r6r .sit-tile:focus-visible { outline: none; }
+  .sit--lead.sit--r6r .sit-tile:focus-visible > span { text-decoration-line: underline; text-decoration-thickness: 2px; }
+/* ── Седьмой круг (08.12): строки #v-6r + оранжевая иконка по наведению. Всё — только под .sit--r7. ──
+   Исключение владельца 08.12 («при наведении оранжевый на значках»): линия иконки строки — --ember, только линия, не подпись
+   (текст в --ember по-прежнему запрещён). Только мышь — (hover: hover), как все :hover §7 «Hover and touch»: после касания на
+   телефоне оранжевого не остаётся. Цвет меняется за 120 мс ease-out (§7 Motion: смена цвета); при «меньше движения» — то же
+   (это смена цвета, не движение), иначе ничего не движется. */
+  .sit--r7 .sit-ico { transition: stroke .12s ease-out; }
+  @media (hover: hover) { .sit--lead.sit--r7 .sit-tile:hover .sit-ico { stroke: var(--ember); } }
+/* Клавиатурный фокус (владелец 08.12: «при Tab тоже оранжевый») показывает то же — к подчёркиванию подписи 2px (r6) добавляется оранжевая
+   иконка. :focus-visible от касания и клика мышью по ссылке не срабатывает (Chrome, Safari), только с клавиатуры. */
+  .sit--lead.sit--r7 .sit-tile:focus-visible .sit-ico { stroke: var(--ember); }
+
+
+/* Правка по критику круга 7 (08.12): вывеска на телефоне была ниже по видимой высоте, чем указатель на живом
+   (159 из 279 ширин 360–640, до −36 px: верх её контура ниже, чем у указателя). Потолок размера 01 на ≤ 640 — 190,
+   шапка 01 на 400–640 не ниже 184, место справа под рисунок 136. Замер критиковым sweep.py/analyze.py: ниже живого 0 из 279. */
+  @media (max-width: 640px) { .sit--lead.sit--r7 > .card:first-child .sit-art { --fit-max: 190; } }
+  @media (min-width: 400px) and (max-width: 640px) { .sit--lead.sit--r7 .sit-head { --head-min: 184px; --head-art: 136px; } }
+/* Рисунок 01 — вывеска «Nuova apertura» (круг 7, вариант а; data/card01-links-2026-12-07/r7/drawings.py → art_a, без двери):
+   язык предметов блока 3 (классы .o .d .f .t .plq .plq-t .m — выше); под мышью вывеска качается на цепочках. */
+  .sit-art--r7 .act-sway { transform-origin: 50% 0; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .sit .card:hover .sit-art--r7 .act-sway { transform: rotate(-3deg); }
+  }
+/* ── Восьмой круг (08.12): Понте Веккьо линией фоном у низа карточки 01, за вывеской. Всё — только под .sit--lead
+   (хабы гида берут стили и скрипт блока 3, но класса не знают). Рисунок — data/card01-bg-2026-12-08/gen/bridge.vec.svg
+   (Magnific b1 → bridge_vec.py), руками не править: .k — тёмные фигуры линий, .w — белая внутренность поверх них
+   (линия = кольцо между ними), остальное — currentColor с непрозрачностью. Цвет — color.
+   Место (скрипт r8/bridge.js): слева 16 от правого края строк, справа — под серединой столба вывески (конец моста
+   прячется за угол дома, вывеска впереди), низ — по низу карточки. Видно только ≥ 1000 и только если мост выходит
+   не ниже 72 (как самый малый предмет блока 3); без JS моста нет.
+   Слой: карточка — свой контекст наложения (isolation), мост — z-index −1: над фоном карточки, под текстом, строками
+   и вывеской. Селектор сильнее «.sit .card > :not(.sit-art)» (0,3,0: он дал бы мосту position: relative и z-index 1). */
+  .sit--lead.sit--bg > .card:first-child { isolation: isolate; }
+  .sit--lead > .card:first-child > .sit-bridge { position: absolute; z-index: -1; display: none; left: 0; bottom: 0;
+    margin: 0; overflow: visible; pointer-events: none; color: var(--line); }
+  .sit--lead > .card:first-child > .sit-bridge[data-on] { display: block; }
+  .sit--lead .sit-bridge .w { fill: var(--card); }
+/* Линия 1 px (владелец 08.12: «1 px» по снимку сравнения; было .k 0,6 → 0,65–0,77 px): обводка 0,4 px и у .k, и у .w —
+   линия рисунка — зазор между тёмной фигурой и белой внутренностью, обводка .k одна до неё не дотягивается. .k — своим
+   цветом, .w — цветом линии (кольцо сужается внутрь), не масштабируется. */
+  .sit--lead .sit-bridge .k { fill: currentColor; }
+  .sit--lead .sit-bridge .k, .sit--lead .sit-bridge .w { stroke: currentColor; stroke-width: var(--bridge-k, .4px);
+    stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* sit-lead:end */
 /* hero-city:begin */
 /* Блок 1: город языком домов блока 4 (владелец 07.11; проба variant-hero-d.html). Генератор — proofs/hero-d/gen.py --site;
    руками не править. Тела белые, обводка --faint 1 px; белая подложка по силуэту прежней картинки (маска), чтобы отсеянные
@@ -595,7 +771,7 @@
       <div class="card" data-card="inps" data-topic="Taxes"><span class="step__n">02</span><p class="step__t">What is INPS, and what do you pay?</p><a class="link" href="inps-italy-foreigners/" title="What is INPS in Italy: a guide for foreigners and the self-employed">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[6, 76], [28, 62], [46, 51], [64, 51], [99, 84], [99, 130], [6, 130]]"><g class="tiltg"><g class="x-inps" transform="translate(0 -8)"><g class="act act-coin"><circle class="o f" cx="55" cy="68" r="8"/><circle class="d" cx="55" cy="68" r="5.2"/></g><path class="o f" d="M30 88 L34 73 L45 82 Z"/><rect class="o f" x="27" y="126" width="10" height="12" rx="2"/><rect class="o f" x="69" y="126" width="10" height="12" rx="2"/><path class="o" d="M91 101 c 7 -1, 8 -8, 3 -9"/><ellipse class="o f" cx="54" cy="106" rx="38" ry="26"/><rect class="o f" x="8" y="97" width="11" height="16" rx="3"/><circle class="d" cx="12" cy="102.5" r="0.9"/><circle class="d" cx="12" cy="107.5" r="0.9"/><path class="d" d="M26.5 96 q 2.5 2.2, 5 0"/><path class="d" d="M47 82.5 H63"/><rect class="o t plq" x="37" y="100" width="34" height="11"/><text class="plq-t" x="54" y="107.9" font-size="7" letter-spacing="0.8" text-anchor="middle">INPS</text><text class="m" x="54" y="121" font-size="5.5" text-anchor="middle">contributi</text></g></g></svg></div>
       <div class="card" data-card="06" data-topic="Taxes"><span class="step__n">03</span><p class="step__t">How do you file an Italian tax return?</p><a class="link" href="italian-tax-return-foreigners/" title="The Italian tax return for foreigners and the self-employed">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[20, 28], [80, 28], [80, 76], [94, 76], [94, 148], [6, 148], [6, 76], [20, 76]]" data-gap="24" data-tilt="9"><g class="tiltg" transform="rotate(9 50 140)"><g class="x-letter act act-letter"><rect class="o f" x="20" y="28" width="60" height="72" pathLength="1" style="--k:1"/><g class="x-lab"><text class="" x="27" y="41" font-size="7" letter-spacing="0.8" style="--k:2">AVVISO</text></g><path class="d txt" d="M27 51 H72 M27 58 H66" pathLength="1" style="--k:3"/><text class="" x="27" y="73" font-size="9" style="--k:4">€</text><path class="o" d="M35 73 H62" pathLength="1" style="--k:5"/></g><rect class="o f" x="6" y="76" width="88" height="72" pathLength="1" style="--k:6"/><path class="d" d="M6 76 L50 104 L94 76" pathLength="1" style="--k:7"/><g class="x-window"><rect class="o" x="13" y="106" width="56" height="23" rx="2" pathLength="1" style="--k:8"/><g class="x-lab"><text class="" x="18" y="115.5" font-size="7" style="--k:9">Agenzia delle</text><text class="" x="18" y="124" font-size="7" style="--k:10">Entrate</text></g></g><g class="x-rsticker"><rect class="o f plq" x="72" y="104" width="16" height="24" rx="1.5" pathLength="1" style="--k:11"/><text class="plq-t" x="80" y="115" font-size="9" text-anchor="middle" style="--k:12">R</text><path class="d on-plq" d="M74.5 119 V125 M76.5 119 V125 M77.8 119 V125 M80 119 V125 M82.5 119 V125 M83.8 119 V125 M86 119 V125" pathLength="1" style="--k:13"/></g></g></svg></div>
       <div class="card" data-card="web" data-topic="Starting a business"><span class="step__n">04</span><p class="step__t">Selling online?</p><a class="link" href="online-business-italy/" title="How to start an online business in Italy">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[8, 64], [92, 64], [92, 129], [8, 129]]"><g class="tiltg"><g class="x-web"><rect class="o f" x="8" y="64" width="84" height="64" rx="3"/><path class="o" d="M8 73 H92"/><circle class="d" cx="14" cy="68.5" r="1.3"/><circle class="d" cx="19" cy="68.5" r="1.3"/><circle class="d" cx="24" cy="68.5" r="1.3"/><path class="d txt" d="M34 68.5 H70"/><rect class="o" x="16" y="80" width="28" height="28" rx="1.5"/><path class="d" d="M19 104 l 8 -9 l 6 6 l 4 -4 l 5 7"/><circle class="d" cx="37" cy="87" r="2.5"/><path class="d txt" d="M50 84 H84 M50 91 H76"/><g class="act act-btn"><rect class="o t plq" x="50" y="97" width="34" height="11"/><text class="plq-t" x="67" y="104.8" font-size="6.5" letter-spacing="0.4" text-anchor="middle">Carrello</text></g><text class="m" x="16" y="119.5" font-size="5.5">negozio online</text><g class="act act-cursor"><path class="o f" d="M80 111 V125.5 L83.6 122.2 L86.4 127.8 L88.8 126.6 L86.1 121.2 L91 121 Z"/></g></g></g></svg></div>
-      <div class="card" data-card="01" data-topic="Partita IVA"><span class="step__n">05</span><p class="step__t">Need a partita IVA, but not sure where to start?</p><a class="link" href="open-partita-iva-italy-foreigner/" title="How to open a partita IVA in Italy as a foreigner">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[45.5, 12.5], [54.5, 12.5], [53, 56], [87, 56], [95, 64], [87, 72], [53, 72], [53, 152], [47, 152], [47, 96], [15, 96], [7, 88], [15, 80], [47, 80], [47, 48], [13, 48], [5, 40], [13, 32], [45.5, 32]]" data-stretch="100"><g class="tiltg"><rect class="o f" x="47" y="22" width="6" height="130" pathLength="1" style="--k:1" data-pole=""/><g class="up"><circle class="o f" cx="50" cy="17" r="4.5" pathLength="1" style="--k:2"/><g class="act act-l"><path class="o f plq" d="M50 32 H13 L5 40 L13 48 H50 Z" pathLength="1" style="--k:3"/><g class="x-lab"><text class="plq-t" x="29" y="43" font-size="8" text-anchor="middle" style="--k:4">Comune</text></g></g><g class="act act-r" style="--d:40ms"><path class="o f" d="M50 56 H87 L95 64 L87 72 H50 Z" pathLength="1" style="--k:5"/><g class="x-lab"><text class="" x="71" y="67" font-size="8" text-anchor="middle" letter-spacing="0.4" style="--k:6">CCIAA</text></g></g><g class="act act-l" style="--d:80ms"><path class="o f" d="M50 80 H15 L7 88 L15 96 H50 Z" pathLength="1" style="--k:7"/><g class="x-lab"><text class="" x="30" y="91" font-size="8" text-anchor="middle" letter-spacing="0.4" style="--k:8">INPS</text></g></g></g></g></svg></div>
+      <div class="card" data-card="cartello" data-topic="Partita IVA"><span class="step__n">05</span><p class="step__t">Need a partita IVA, but not sure where to start?</p><a class="link" href="open-partita-iva-italy-foreigner/" title="How to open a partita IVA in Italy as a foreigner">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[45.5, 12.5], [54.5, 12.5], [53, 56], [87, 56], [95, 64], [87, 72], [53, 72], [53, 152], [47, 152], [47, 96], [15, 96], [7, 88], [15, 80], [47, 80], [47, 48], [13, 48], [5, 40], [13, 32], [45.5, 32]]" data-stretch="100"><g class="tiltg"><rect class="o f" x="47" y="22" width="6" height="130" pathLength="1" style="--k:1" data-pole=""/><g class="up"><circle class="o f" cx="50" cy="17" r="4.5" pathLength="1" style="--k:2"/><g class="act act-l"><path class="o f plq" d="M50 32 H13 L5 40 L13 48 H50 Z" pathLength="1" style="--k:3"/><g class="x-lab"><text class="plq-t" x="29" y="43" font-size="8" text-anchor="middle" style="--k:4">Comune</text></g></g><g class="act act-r" style="--d:40ms"><path class="o f" d="M50 56 H87 L95 64 L87 72 H50 Z" pathLength="1" style="--k:5"/><g class="x-lab"><text class="" x="71" y="67" font-size="8" text-anchor="middle" letter-spacing="0.4" style="--k:6">CCIAA</text></g></g><g class="act act-l" style="--d:80ms"><path class="o f" d="M50 80 H15 L7 88 L15 96 H50 Z" pathLength="1" style="--k:7"/><g class="x-lab"><text class="" x="30" y="91" font-size="8" text-anchor="middle" letter-spacing="0.4" style="--k:8">INPS</text></g></g></g></g></svg></div>
       <div class="card" data-card="caffe" data-topic="Starting a business"><span class="step__n">06</span><p class="step__t">Opening a cafe or restaurant?</p><a class="link" href="open-restaurant-cafe-italy/" title="How to open a restaurant, cafe or bar in Italy">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[34, 54], [66, 54], [88, 90], [90, 129], [10, 129], [12, 90]]"><g class="tiltg"><g class="x-caffe"><g class="act act-steam"><path class="d" d="M43 78 c -4 -4, 4 -9, 0 -14"/><path class="d" d="M55 78 c -4 -4, 4 -9, 0 -14"/></g><ellipse class="o f" cx="50" cy="124" rx="40" ry="5"/><path class="o" d="M74 92 c 11 -2, 13 11, 1 15"/><path class="o f" d="M24 86 H76 C76 104, 68 120, 56 120 H44 C32 120, 24 104, 24 86 Z"/><ellipse class="o f" cx="50" cy="86" rx="26" ry="4"/><rect class="o t plq" x="38" y="95" width="24" height="10.5"/><text class="plq-t" x="50" y="102.8" font-size="7" letter-spacing="0.8" text-anchor="middle">Bar</text><text class="m" x="50" y="113.5" font-size="5.5" text-anchor="middle">caffè</text></g></g></svg></div>
       <div class="card" data-card="spesa" data-topic="Starting a business"><span class="step__n">07</span><p class="step__t">Opening a shop?</p><a class="link" href="open-shop-italy/" title="How to open a shop in Italy">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[24, 44], [37, 41], [66, 52], [81, 58], [81, 84], [78, 129], [22, 129], [22, 84]]"><g class="tiltg"><g class="x-spesa"><g class="act act-loaf"><g transform="rotate(-14 36 73)"><rect class="o f" x="30" y="50" width="12" height="46" rx="6"/><path class="d" d="M33 60 l6 -3 M33 69 l6 -3 M33 78 l6 -3"/></g></g><path class="o f" d="M62 86 C56 74, 60 64, 66 60 C70 68, 70 78, 64 86 Z"/><path class="o f" d="M66 86 C68 74, 74 68, 80 66 C80 74, 76 82, 68 86 Z"/><rect class="o f" x="22" y="84" width="56" height="45"/><path class="d" d="M22 90 H78"/><rect class="o t plq" x="31" y="99" width="38" height="10.5"/><text class="plq-t" x="50" y="106.8" font-size="6.5" letter-spacing="0.6" text-anchor="middle">Negozio</text><text class="m" x="50" y="118.5" font-size="5.5" text-anchor="middle">acquisti</text></g></g></svg></div>
       <div class="card" data-card="03" data-topic="SRL company"><span class="step__n">08</span><p class="step__t">Partita IVA or an SRL — which one?</p><a class="link" href="partita-iva-or-srl-italy/" title="Starting a business in Italy: partita IVA or SRL">Read</a><svg class="sit-art" viewBox="0 0 100 140" aria-hidden="true" focusable="false" data-hull="[[16, 16], [72, 16], [84, 28], [84, 92], [88, 93], [94, 100], [84, 112], [84, 150], [16, 150]]" data-tilt="12"><g class="tiltg" transform="rotate(12 50 140)"><path class="o f" d="M16 16 H72 L84 28 V150 H16 Z" pathLength="1" style="--k:1"/><path class="o" d="M72 16 V28 H84" pathLength="1" style="--k:2"/><g class="x-lab"><text class="" x="23" y="32" font-size="7" letter-spacing="0.3" style="--k:3">CONTRATTO</text><text class="m" x="23" y="41" font-size="6" style="--k:4">di locazione</text></g><path class="d txt" d="M23 54 H76 M23 62 H71 M23 70 H76 M23 78 H63 M23 86 H72" pathLength="1" style="--k:5"/><g class="x-bollo"><rect class="perf" x="59" y="93" width="19" height="22"/><rect class="o t plq" x="61.5" y="95.5" width="14" height="17" pathLength="1" style="--k:6"/><text class="plq-t" x="68.5" y="106.5" font-size="5.5" text-anchor="middle" style="--k:7">€16</text></g><g class="x-sign"><path class="o" d="M23 121 c 4 -11, 9 -11, 10 -2 s 4 8, 8 -3 s 5 -6, 7 2 s 4 3, 9 -4" pathLength="1" style="--k:8"/><path class="d" d="M23 126 H58" pathLength="1" style="--k:9"/></g><g class="x-pen act act-pen"><path class="o f" d="M55 128 L87 94 L93 100 L61 134 Z" pathLength="1" style="--k:10"/><path class="o f" d="M55 128 L51 138 L61 134 M80 101 L86 107" pathLength="1" style="--k:11"/></g></g></svg></div>
@@ -677,13 +853,20 @@
     const s = h / 140, W = 100 * s, Ht = (140 + E) * s, left = cw - (ins ? ins : -W * BR) - W, top = ch + h * BB - Ht;
     return P.map(([x, y]) => [left + x * s, top + (y + E) * s]);
   }
+  const cbOf = (art, c) => { for (let e = art.parentElement; e && e !== c; e = e.parentElement) { const s = getComputedStyle(e);
+    if (s.position !== "static" && s.display !== "contents") return e; } return c; };
+  const lead = grid.classList.contains("sit--lead");
+  const FLOOR = 100;   // .sit--lead: ниже этой высоты у края, если там предмет больше (замер r4/sim_inset_r4.py)
   function fit() {
     cards.forEach(c => {
-      const art = c.querySelector(".sit-art"), r = c.getBoundingClientRect(), boxes = [[-1e4, -1e4, 1e4, TOP]], G = +(art.dataset.gap || GAP);
+      // предмет стоит в своём содержащем блоке: ближайший предок с position и коробкой (до карточки); у карточки 01 главной на телефоне — шапка
+      const art = c.querySelector(".sit-art"), r = cbOf(art, c).getBoundingClientRect(), boxes = [[-1e4, -1e4, 1e4, TOP]], G = +(art.dataset.gap || GAP) - (lead ? 0.5 : 0);
+      // .sit--lead: полпикселя допуска — строки текста встают на целые пиксели, и та же карточка в другом месте сетки сдвигает их на ±1
+      const below = b => b.top - r.top >= r.height - 0.5;   // ниже пола блока (строки под шапкой 01) — не препятствие: предмет стоит на них
       const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest("svg") ? 2 : 1 });
       while (w.nextNode()) { if (!w.currentNode.textContent.trim()) continue;
         const rg = document.createRange(); rg.selectNodeContents(w.currentNode);
-        for (const b of rg.getClientRects()) boxes.push([b.left - r.left - G, b.top - r.top - G, b.right - r.left + G, b.bottom - r.top + G]); }
+        for (const b of rg.getClientRects()) if (!below(b)) boxes.push([b.left - r.left - G, b.top - r.top - G, b.right - r.left + G, b.bottom - r.top + G]); }
       // стрелка ссылки — ::after « →», текстовым узлом её не видно: добавить её ширину после последней строки ссылки
       const link = c.querySelector(".link");
       if (link && link.firstChild) { const rg = document.createRange(); rg.selectNodeContents(link.firstChild);
@@ -693,14 +876,48 @@
         m.style.cssText = "position:absolute;visibility:hidden;white-space:pre"; link.appendChild(m);
         const aw = m.getBoundingClientRect().width; m.remove();
         if (L) boxes.push([L.right - r.left - G, L.top - r.top - G, L.right - r.left + aw + G, L.bottom - r.top + G]); }
+      // ссылки карточки 01 (.sit--lead) — препятствие всей коробкой: рамка и фон, а не только буквы
+      c.querySelectorAll("[data-fit-box]").forEach(e => { const b = e.getBoundingClientRect(); if (below(b)) return;
+        boxes.push([b.left - r.left - G, b.top - r.top - G, b.right - r.left + G, b.bottom - r.top + G]); });
       const free = (h, E, ins) => { const P = place(r.width, r.height, h, E, ins, hull(art, E)); return !boxes.some(q => hits(P, q)); };
       const want = inset();
       let best = 0, IN = 0, E = 0;
+      const sv = lead ? +getComputedStyle(art).getPropertyValue("--fit-slot") || 0 : 0, slot = sv ? Math.min(MAX, Math.max(MIN, sv)) : 0;
+      if (lead && !slot) { if (c.style.getPropertyValue("--slot-pad")) c.style.removeProperty("--slot-pad");   // шире 640: путь r4, следов слота нет
+        delete art.dataset.slot; delete art.dataset.slotok; delete art.dataset.corner; }
+      // r5, ≤ 640 (CSS --fit-slot): предмет ПОД ссылкой, справа, размера slot; низ карточки отодвигается ровно под него
+      if (slot && link) {   // проба угла (только вариант «Г»)
+        const lb = link.getBoundingClientRect(), lt = lb.top - r.top, lbot = lb.bottom - r.top, g = +(art.dataset.gap || GAP);
+        // вариант «Г» (--fit-slot-corner: 1): сначала угол при ОБЫЧНОМ поле снизу (не при уже выросшей карточке — иначе качели);
+        // влезает там в полный размер — стоит в углу, карточка не растёт
+        const baseCH = lbot + parseFloat(getComputedStyle(c).paddingTop), tryCorner = +getComputedStyle(art).getPropertyValue("--fit-slot-corner") || 0;
+        const corner = tryCorner && !boxes.some(q => hits(place(r.width, baseCH, slot, 0, want, hull(art, 0)), q));
+        art.dataset.corner = +corner;
+      }
+      if (slot && link && art.dataset.corner === "1") { c.style.removeProperty("--slot-pad"); best = slot; IN = want; art.dataset.slot = 0; art.dataset.slotok = 1; }
+      else if (slot && link) {
+        const lb = link.getBoundingClientRect(), lt = lb.top - r.top, lbot = lb.bottom - r.top, g = +(art.dataset.gap || GAP);
+        boxes.push([-1e4, lt - G, 1e4, lbot + G]);   // ссылка — препятствие во всю ширину карточки: только под ней
+        const vis = -Math.min(...place(r.width, 0, slot, 0, want, hull(art, 0)).map(p => p[1]));   // видимая высота над низом карточки
+        const pad = Math.ceil(vis + g), CH = lbot + pad;   // поле снизу = предмет + его зазор до ссылки (16, у 06 — 24)
+        c.style.setProperty("--slot-pad", pad + "px");
+        best = slot; IN = want;
+        art.dataset.slot = pad; art.dataset.slotok = +!boxes.some(q => hits(place(r.width, CH, slot, 0, want, hull(art, 0)), q));
+      } else if (lead) {   // .sit--lead: 12 от края, пока там не ниже FLOOR (или не меньше, чем у края); ниже — тот из двух, что больше
+        const mx = +getComputedStyle(art).getPropertyValue("--fit-max") || MAX;   // карточки шире колонки: потолок из CSS
+        const top = ins => { for (let h = mx; h >= MIN; h -= 2) if (free(h, 0, ins)) return h; return 0; };
+        const a = want ? top(want) : 0, b = top(0);
+        if (a && (a >= b || a >= FLOOR)) { best = a; IN = want; } else { best = b; IN = 0; }
+        art.dataset.b12 = a; art.dataset.b0 = b;   // оба размера — для замера правила выбора отступа
+      } else
       for (const ins of want ? [want, 0] : [0]) {
         for (let h = MAX; h >= MIN; h -= 2) if (free(h, 0, ins)) { best = h; break; }
         if (best) { IN = ins; break; }
       }
-      if (best && art.dataset.stretch) for (let e = 2; e <= 200; e += 2) { if (!free(best, e, IN)) break; E = e; }
+      // (6) владелец 08.12: «вывеска … по середине примерно должна быть» — у рисунка с data-mid столб растёт только до E, при котором
+      //     центр вывески (y = data-mid) встаёт на середину карточки; только когда рисунок стоит в самой карточке (> 640)
+      const EM = art.dataset.mid && cbOf(art, c) === c ? (r.height / 2 + best * BB) / (best / 140) - (140 - +art.dataset.mid) : 200;
+      if (best && art.dataset.stretch) for (let e = 2; e <= Math.min(200, EM); e += 2) { if (!free(best, e, IN)) break; E = e; }
       art.toggleAttribute("hidden", !best);   // у SVG нет свойства hidden — только атрибут
       const tilt = tiltOn() ? +(art.dataset.tilt || 0) : 0;
       art.querySelector(".tiltg").setAttribute("transform", tilt ? `rotate(${tilt} 50 140)` : "");
