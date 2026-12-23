@@ -340,17 +340,14 @@
     stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 /* sit-lead:end */
 /* hero-city:begin */
-/* Блок 1: город языком домов блока 4 (владелец 07.11; проба variant-hero-d.html). Генератор — proofs/hero-d/gen.py --site;
-   руками не править. Тела белые, обводка --faint 1 px; белая подложка по силуэту прежней картинки (маска), чтобы отсеянные
-   стены не открывали буквы LMEDIA; оранжевое — исключение цвета в design-system.md (Hero art). */
-.city { aspect-ratio: 2288 / 639; height: auto; overflow: hidden; }
+/* Блок 1: панорама Флоренции по картинке владельца (24.12). Генератор — proofs/hero-panorama/gen.py --site; руками не править.
+   Линия одна — --wine 1 px (до 640 px — 0.5); .bk — белая подложка, чтобы буквы LMEDIA не шли сквозь дома; цвет крыш —
+   исключение в design-system.md (Hero art). */
+.city { height: auto; overflow: hidden; }
 .city .bk { fill: var(--card); }
-.city path { fill: var(--card); stroke: var(--faint); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.city path.ln { fill: var(--faint); stroke-width: .5; }
-.city path.x { fill: var(--faint); }
-.city path.lit { fill: var(--ember-soft); }
-.city .acc .pl { fill: var(--ember); }
-.city .acc text { fill: #fff; font-family: var(--font); font-weight: 500; letter-spacing: .02em; }
+.city .roof { fill: #efb193; }
+.city .ink { fill: none; stroke: var(--wine); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+@media (max-width: 640px) { .city .ink { stroke-width: .5; } }
 /* hero-city:end */
 /* ci-steps:begin */
 /* Блок 5 «Семь шагов»: картинки шагов (владелец 01.11). Источник — ~/card-illustrations: React-компоненты скила
