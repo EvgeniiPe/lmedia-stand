@@ -15,7 +15,16 @@
   .sub__form { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
   .sub__form .input { flex: 1 1 220px; min-width: 0; }
   .sub__box { display: grid; gap: 12px; width: 100%; }
-  @media (max-width: 640px) { .sub { grid-template-columns: 1fr; } }
+  /* одна карточка (Telegram скрыт, канала пока нет): слева текст, справа форма; появится канал — снять sub--one и hidden */
+  .sub--one { grid-template-columns: minmax(0, 1fr); }
+  .sub--one .card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; align-items: start; }
+  .sub--one .card > .body { grid-column: 1; margin-bottom: 0; }
+  .sub--one .card > .sub__box { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: center; }
+  @media (max-width: 640px) {
+    .sub, .sub--one .card { grid-template-columns: minmax(0, 1fr); }
+    .sub--one .card > .body { margin-bottom: 24px; }
+    .sub--one .card > .sub__box { grid-column: 1; grid-row: auto; }
+  }
   .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-card); }
   .why .card { display: grid; align-content: start; }
   .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
@@ -357,15 +366,15 @@
     <div class="sec-head__aside"><p class="lead">Какие платежи и декларации предстоят и кого они касаются. Если поменялись правила, объясняем, что это значит для вас. Без рекламы.</p></div>
   </div>
   <div class="panel">
-    <div class="sub">
-      <div class="card">
+    <div class="sub sub--one">
+      <div class="card" hidden>
         <h3 class="h3">Telegram-канал</h3>
         <p class="body">Сроки и новые правила постами в канале <span class="ph">[@канал]</span>.</p>
         <a class="btn btn--primary" href="#">Открыть канал</a>
       </div>
       <div class="card">
         <h3 class="h3">На почту</h3>
-        <p class="body">То же одним письмом на ваш адрес.</p>
+        <p class="body">Сроки и новые правила одним письмом на ваш адрес.</p>
         <div class="sub__box">
           <form class="sub__form" id="sub" method="post" novalidate action="https://d8706dc6.sibforms.com/serve/MUIFAIN75mAEXquhV6jKMtOSoewvO5q6fyCS-dHCn5lIWACqVeySzg2tdnAsjV7Cl6ojAbZyA1aC83gWvAa1GuXYWdptZVl1Tu9g0wkG5WpzNunDC3iydYr5OiMOixoUELinrk4c-hwmY4F7wLypOv6ugaaIGTtnSsoKIuRKjxQHxuc3ewXpDNikZwvawk0wGHWAYM3UrMZgmgaeGA==" data-busy="Отправляем…" data-need="Заполните это поле." data-mail="Проверьте адрес — кажется, он неполный."><input class="input" id="sub-email" name="EMAIL" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com" aria-label="Email для подписки"><input type="hidden" name="locale" value="ru"><input type="hidden" name="html_type" value="simple"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button class="btn btn--secondary" type="submit">Подписаться</button></form>
           <div class="form-msg" id="sub-fail" role="alert" hidden><span><b>Не получилось подписаться.</b> Попробуйте ещё раз или напишите на <a href="mailto:info@lmedia.it">info@lmedia.it</a>.</span></div>
@@ -488,7 +497,7 @@
       <div class="ftr__col">
         <span class="ftr__h">Читать нас</span>
         <a href="gid/" data-gid>Гид по бизнесу в Италии</a>
-        <span>Telegram-канал <span class="ph">[@канал]</span></span>
+        <span hidden>Telegram-канал <span class="ph">[@канал]</span></span>
         <a href="https://www.instagram.com/lmedia.strategy/" rel="noopener">Instagram @lmedia.strategy</a>
         <a href="https://www.linkedin.com/company/l-media-agenzia" rel="noopener">LinkedIn</a>
       </div>

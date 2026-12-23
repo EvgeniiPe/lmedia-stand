@@ -736,7 +736,16 @@
   .sub__form { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
   .sub__form .input { flex: 1 1 220px; min-width: 0; }
   .sub__box { display: grid; gap: 12px; width: 100%; }
-  @media (max-width: 640px) { .sub { grid-template-columns: 1fr; } }
+  /* одна карточка (Telegram скрыт, канала пока нет): слева текст, справа форма; появится канал — снять sub--one и hidden */
+  .sub--one { grid-template-columns: minmax(0, 1fr); }
+  .sub--one .card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; align-items: start; }
+  .sub--one .card > .body { grid-column: 1; margin-bottom: 0; }
+  .sub--one .card > .sub__box { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: center; }
+  @media (max-width: 640px) {
+    .sub, .sub--one .card { grid-template-columns: minmax(0, 1fr); }
+    .sub--one .card > .body { margin-bottom: 24px; }
+    .sub--one .card > .sub__box { grid-column: 1; grid-row: auto; }
+  }
   .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-card); }
   .why .card { display: grid; align-content: start; }
   .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
@@ -2344,15 +2353,15 @@ document.querySelectorAll(".sit--lead > .card:first-child > .sit-bridge").forEac
     <div class="sec-head__aside"><p class="lead">Which payments and tax returns are coming up and who they apply to. When the rules change, we explain what it means for you. No advertising.</p></div>
   </div>
   <div class="panel">
-    <div class="sub">
-      <div class="card">
+    <div class="sub sub--one">
+      <div class="card" hidden>
         <h3 class="h3">Telegram channel</h3>
         <p class="body">Deadlines and new rules as channel posts <span class="ph">[@channel]</span>.</p>
         <a class="btn btn--primary" href="#">Open the channel</a>
       </div>
       <div class="card">
         <h3 class="h3">By email</h3>
-        <p class="body">The same in a single email to your address.</p>
+        <p class="body">Deadlines and new rules in a single email to your address.</p>
         <div class="sub__box">
           <form class="sub__form" id="sub" method="post" novalidate action="https://d8706dc6.sibforms.com/serve/MUIFABVD0mVQsJX3uZfssSEQRmORXjCAxX1yn07yRXOKKq2IVpLH-HlfciJaMEQ0LTBvX_aNDRnAlIH3qn-zDAAuU9ynnkcsImxniObFGUXBKVPAlA7FqNKlU0Y2Q0L8m0r7ZZVWNxJTI93d2uEbNXL2lYR7oSP5f9xzwQj2Vrx0Qb8RA-ATTJya4jzDMOOcUAhxjjOEkH-anWQpnA==" data-busy="Sending…" data-need="Please fill in this field." data-mail="Please check the address — it looks incomplete."><input class="input" id="sub-email" name="EMAIL" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com" aria-label="Email for the newsletter"><input type="hidden" name="locale" value="en"><input type="hidden" name="html_type" value="simple"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button class="btn btn--secondary" type="submit">Subscribe</button></form>
           <div class="form-msg" id="sub-fail" role="alert" hidden><span><b>Subscription failed.</b> Please try again or write to <a href="mailto:info@lmedia.it">info@lmedia.it</a>.</span></div>
@@ -2475,7 +2484,7 @@ document.querySelectorAll(".sit--lead > .card:first-child > .sit-bridge").forEac
       <div class="ftr__col">
         <span class="ftr__h">Follow us</span>
         <a href="guides/">Guide to doing business in Italy</a>
-        <span>Telegram channel <span class="ph">[@channel]</span></span>
+        <span hidden>Telegram channel <span class="ph">[@channel]</span></span>
         <a href="https://www.instagram.com/lmedia.strategy/" rel="noopener">Instagram @lmedia.strategy</a>
         <a href="https://www.linkedin.com/company/l-media-agenzia" rel="noopener">LinkedIn</a>
       </div>
